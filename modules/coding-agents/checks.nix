@@ -8,6 +8,9 @@ let
   serverHome = homelab.home-manager.users.fveracoechea;
   sharedService = serverHome.systemd.user.services.opencode;
   browse = serverHome.programs.opencode.settings.mcp.servers.browse;
+  hunk = pkgs.lib.findFirst (
+    package: pkgs.lib.getName package == "hunk"
+  ) (throw "Hunk is missing from the desktop Home packages") home.home.packages;
 in
 assert !homelab.dotfiles.coding-agents.web.enable;
 assert !(homelab.systemd.services ? opencode-web);
@@ -23,6 +26,16 @@ assert builtins.elem 19988 homelab.networking.firewall.interfaces.tailscale0.all
 assert !(builtins.elem 19988 homelab.networking.firewall.allowedTCPPorts);
 assert !(home.programs.opencode.settings.mcp.servers ? browse);
 {
+  hunk-highlighting =
+    pkgs.runCommand "hunk-highlighting"
+      {
+        nativeBuildInputs = [ pkgs.python3 ];
+      }
+      ''
+        python ${./hunk-highlighting.py} ${hunk}/bin/hunk ${home.xdg.configFile."hunk/config.toml".source}
+        touch $out
+      '';
+
   coding-agents-evaluation = pkgs.writeText "coding-agents-evaluation.json" (
     builtins.toJSON {
       desktop = {

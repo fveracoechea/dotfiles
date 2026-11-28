@@ -8,7 +8,17 @@
 }:
 let
   agentPkgs = codingAgentPkgs;
-  hunkPackage = codingAgentSources.hunk.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  hunkPackage =
+    codingAgentSources.hunk.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+      (old: {
+        # The embedded web archive widens Bun's inferred root, breaking the worker's relative URL.
+        # Remove once upstream sets the compile root to the Hunk source directory.
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace scripts/build/build-bin.ts \
+            --replace-fail '"--no-compile-autoload-bunfig",' \
+              '"--no-compile-autoload-bunfig", "--root", sourceRoot,'
+        '';
+      });
 
   # gh hides its token in the keyring, so `hunk gh` never sees it. The guard
   # keeps that keyring read off the hot `hunk pager` path.
@@ -29,15 +39,8 @@ in
       agentPkgs.gh
     ];
 
-    xdg.configFile."hunk/extensions/hunk-gh".source = agentPkgs.fetchFromGitHub {
-      owner = "modem-dev";
-      repo = "hunk-gh";
-      rev = "bdf6f9613f575b286d3af6edafc733249e933ddf";
-      hash = "sha256-rlwDga40MWhLm90LAZNQlH10aD7lZx2aGnIXijFFMlM=";
-    };
-
     xdg.configFile."hunk/config.toml".source = (agentPkgs.formats.toml { }).generate "hunk-config" (
-      import ./hunk-settings.nix config.xdg.configHome
+      import ./hunk-settings.nix
     );
 
     programs.git.settings.core.pager = lib.mkIf config.programs.git.enable "hunk pager";
