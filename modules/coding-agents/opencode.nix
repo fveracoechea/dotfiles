@@ -12,7 +12,7 @@
     )
     // {
       herdr = "${codingAgentSources.herdr}/skills/herdr";
-      hunk-review = "${codingAgentSources.hunk}/packages/hunk/skills/hunk-review";
+      hunk-review = "${codingAgentPkgs.hunk}/share/skills/hunk/hunk-review";
     };
   settings = {
     update = "disable";

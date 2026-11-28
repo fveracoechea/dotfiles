@@ -26,6 +26,13 @@ assert builtins.elem 19988 homelab.networking.firewall.interfaces.tailscale0.all
 assert !(builtins.elem 19988 homelab.networking.firewall.allowedTCPPorts);
 assert !(home.programs.opencode.settings.mcp.servers ? browse);
 {
+  hunk-skills = pkgs.runCommand "hunk-skills" { } ''
+    bundled_skill=$(${hunk}/bin/hunk skill path)
+    cmp ${home.xdg.configFile."opencode/skills/hunk-review".source}/SKILL.md "$bundled_skill"
+    cmp ${serverHome.xdg.configFile."opencode/skills/hunk-review".source}/SKILL.md "$bundled_skill"
+    touch $out
+  '';
+
   hunk-highlighting =
     pkgs.runCommand "hunk-highlighting"
       {

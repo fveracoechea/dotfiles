@@ -3,22 +3,11 @@
   config,
   pkgs,
   codingAgentPkgs ? pkgs,
-  codingAgentSources,
   ...
 }:
 let
   agentPkgs = codingAgentPkgs;
-  hunkPackage =
-    codingAgentSources.hunk.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
-      (old: {
-        # The embedded web archive widens Bun's inferred root, breaking the worker's relative URL.
-        # Remove once upstream sets the compile root to the Hunk source directory.
-        postPatch = (old.postPatch or "") + ''
-          substituteInPlace scripts/build/build-bin.ts \
-            --replace-fail '"--no-compile-autoload-bunfig",' \
-              '"--no-compile-autoload-bunfig", "--root", sourceRoot,'
-        '';
-      });
+  hunkPackage = agentPkgs.hunk;
 
   # gh hides its token in the keyring, so `hunk gh` never sees it. The guard
   # keeps that keyring read off the hot `hunk pager` path.

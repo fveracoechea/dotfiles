@@ -37,6 +37,9 @@ Home Manager's release check is disabled for the intentional Home/System channel
 
 The current Git module no longer installs Hunk or GitHub CLI.
 The coding-agent capability owns those packages and their Hunk configuration, including Git/lazygit pager integration.
+Hunk comes from the Latest Channel's `hunk` package.
+Its bundled `share/skills/hunk/hunk-review` directory supplies OpenCode's review skill.
+Separate checks verify the skill path and syntax highlighting in file and patch reviews.
 The capability check evaluates both hosts' OpenCode package, settings, CLI preferences, validation options, and Herdr settings, plus homelab's shared service and proxy.
 It does not execute the applications.
 

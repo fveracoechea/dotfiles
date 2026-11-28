@@ -13,7 +13,6 @@ let
   codingAgentSources = {
     inherit (inputs)
       herdr
-      hunk
       operator
       operator-agents
       ;
