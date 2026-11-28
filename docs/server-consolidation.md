@@ -127,6 +127,7 @@ The existing host-local references remain unchanged:
 | Homelab      | `/var/lib/paperless/admin-password`        | Initial Paperless administrator password |
 | Homelab      | `/var/lib/vaultwarden/vaultwarden.env`     | Vaultwarden secrets                      |
 | Homelab      | `/var/lib/paperless-gpt/paperless-gpt.env` | Paperless API token                      |
+| Homelab      | `/var/lib/homescreen/homescreen.env`       | Homescreen TMDB access token             |
 | Homelab      | `/var/lib/zwave-js/secrets.json`           | Z-Wave security keys                     |
 | VPS          | `/var/lib/headplane/cookie-secret`         | Headplane session secret                 |
 
@@ -174,3 +175,48 @@ Do not merge or deploy if the candidate requires a downgrade or lacks a safe rec
 Review VPS storage and boot behavior against the previous Disko module.
 Complete the desktop Release Channel acceptance under ADR-0007 as well.
 Basic configuration evaluation does not replace the operational acceptance required for that migration.
+
+## Homescreen
+
+Homescreen runs as `homescreen.service` on `127.0.0.1:3002`.
+Caddy provides `https://homescreen.veracoechea.com` with the existing wildcard certificate.
+Only clients in `10.0.0.0/24` can use this unauthenticated API; other addresses receive HTTP 403.
+AdGuard Home resolves the hostname to `10.0.0.2` for LAN clients.
+The TV must use this LAN DNS resolver and trust the HTTPS certificate.
+No public DNS record or additional firewall port is required.
+
+Before deployment, create the secrets file on **homelab**, not this checkout:
+
+```sh
+sudo install -d -m 0700 /var/lib/homescreen
+sudo touch /var/lib/homescreen/homescreen.env
+sudo chown root:root /var/lib/homescreen/homescreen.env
+sudo chmod 0600 /var/lib/homescreen/homescreen.env
+sudoedit /var/lib/homescreen/homescreen.env
+```
+
+Use the following format, without `export`:
+
+```dotenv
+TMDB_API_ACCESS_TOKEN=your-tmdb-api-read-access-token
+```
+
+Keep the directory and file owned by root.
+Systemd reads this file before starting the dynamic service user.
+The packaged server does not load `.env` files itself.
+After editing an existing file, run `sudo systemctl restart homescreen`.
+
+The private Homescreen flake uses GitHub SSH authentication and an immutable revision.
+It retains its own nixpkgs lock because its build requires an exact Bun version.
+It does not upgrade the preserved server package set.
+
+Build the TV app locally from this dotfiles checkout:
+
+```sh
+just homescreen-tv
+```
+
+The IPK is `result-homescreen-tv/com.homescreen.launcher_0.1.0_all.ipk`.
+It uses `https://homescreen.veracoechea.com` and contains no server secrets.
+Install it through Dev Manager after approving TV access.
+This recipe builds only the app; it does not install it or activate homelab services.

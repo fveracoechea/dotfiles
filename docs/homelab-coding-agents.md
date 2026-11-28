@@ -17,7 +17,7 @@ The module's `_module.args` supplies named dependencies to the shared coding-age
 
 - `codingAgentPkgs` selects ordinary tool packages from the Home's package set.
 - `codingAgentSources` supplies locked source trees for integrations, skills, and agent prompts.
-- `codingAgentPackages` supplies repository-defined packages, including Operator and Herdr integration.
+- `codingAgentPackages` supplies repository-defined packages, including Operator.
 - `codingAgentMcpPackage` selects `mcp-nixos` from the Release Channel under the Channel Hold documented in `opencode.nix`.
 
 This module installs nothing by itself; the capability's enabled Home modules consume these dependencies.
@@ -37,6 +37,11 @@ Home Manager's release check is disabled for the intentional Home/System channel
 
 The current Git module no longer installs Hunk or GitHub CLI.
 The coding-agent capability owns those packages and their Hunk configuration, including Git/lazygit pager integration.
+Hunk comes from the Latest Channel's `hunk` package.
+Its bundled `share/skills/hunk/hunk-review` directory supplies OpenCode's review skill.
+Separate checks verify the skill path and syntax highlighting in file and patch reviews.
+Herdr also comes from the Latest Channel.
+Its package supplies the Herdr skill and OpenCode TUI integration under `share/skills/herdr/herdr` and `share/herdr/integrations/opencode`.
 The capability check evaluates both hosts' OpenCode package, settings, CLI preferences, validation options, and Herdr settings, plus homelab's shared service and proxy.
 It does not execute the applications.
 

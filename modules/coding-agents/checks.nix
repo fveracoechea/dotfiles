@@ -8,6 +8,9 @@ let
   serverHome = homelab.home-manager.users.fveracoechea;
   sharedService = serverHome.systemd.user.services.opencode;
   browse = serverHome.programs.opencode.settings.mcp.servers.browse;
+  hunk = pkgs.lib.findFirst (
+    package: pkgs.lib.getName package == "hunk"
+  ) (throw "Hunk is missing from the desktop Home packages") home.home.packages;
 in
 assert !homelab.dotfiles.coding-agents.web.enable;
 assert !(homelab.systemd.services ? opencode-web);
@@ -23,6 +26,37 @@ assert builtins.elem 19988 homelab.networking.firewall.interfaces.tailscale0.all
 assert !(builtins.elem 19988 homelab.networking.firewall.allowedTCPPorts);
 assert !(home.programs.opencode.settings.mcp.servers ? browse);
 {
+  herdr-assets = pkgs.runCommand "herdr-assets" { } ''
+    ${home.programs.herdr.package}/bin/herdr --version
+    ${serverHome.programs.herdr.package}/bin/herdr --version
+    cmp ${home.xdg.configFile."opencode/skills/herdr".source}/SKILL.md \
+      ${home.programs.herdr.package}/share/skills/herdr/herdr/SKILL.md
+    cmp ${serverHome.xdg.configFile."opencode/skills/herdr".source}/SKILL.md \
+      ${serverHome.programs.herdr.package}/share/skills/herdr/herdr/SKILL.md
+    cmp ${home.xdg.configFile."opencode/herdr-opencode/tui.js".source} \
+      ${home.programs.herdr.package}/share/herdr/integrations/opencode/herdr-tui-session.js
+    cmp ${serverHome.xdg.configFile."opencode/herdr-opencode/tui.js".source} \
+      ${serverHome.programs.herdr.package}/share/herdr/integrations/opencode/herdr-tui-session.js
+    touch $out
+  '';
+
+  hunk-skills = pkgs.runCommand "hunk-skills" { } ''
+    bundled_skill=$(${hunk}/bin/hunk skill path)
+    cmp ${home.xdg.configFile."opencode/skills/hunk-review".source}/SKILL.md "$bundled_skill"
+    cmp ${serverHome.xdg.configFile."opencode/skills/hunk-review".source}/SKILL.md "$bundled_skill"
+    touch $out
+  '';
+
+  hunk-highlighting =
+    pkgs.runCommand "hunk-highlighting"
+      {
+        nativeBuildInputs = [ pkgs.python3 ];
+      }
+      ''
+        python ${./hunk-highlighting.py} ${hunk}/bin/hunk ${home.xdg.configFile."hunk/config.toml".source}
+        touch $out
+      '';
+
   coding-agents-evaluation = pkgs.writeText "coding-agents-evaluation.json" (
     builtins.toJSON {
       desktop = {

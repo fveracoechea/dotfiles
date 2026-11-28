@@ -31,12 +31,6 @@
     tmux-powerkit.url = "github:fabioluciano/tmux-powerkit";
     tmux-powerkit.inputs.nixpkgs.follows = "nixpkgs-latest";
 
-    hunk.url = "github:modem-dev/hunk";
-    hunk.inputs.nixpkgs.follows = "nixpkgs-latest";
-
-    herdr.url = "github:herdrdev/herdr";
-    herdr.inputs.nixpkgs.follows = "nixpkgs-latest";
-
     operator.url = "github:fveracoechea/operator/v2.3.2";
     operator.inputs.nixpkgs.follows = "nixpkgs-latest";
 
@@ -53,6 +47,8 @@
     dev-manager-desktop.url = "github:webosbrew/dev-manager-desktop";
     dev-manager-desktop.inputs.nixpkgs.follows = "nixpkgs-latest";
     dev-manager-desktop.inputs.nixpkgs-x86-darwin.follows = "nixpkgs-latest";
+
+    homescreen.url = "git+ssh://git@github.com/fveracoechea/homescreen?ref=main&rev=5fbc8bd17ea2464ca591d741e6764e5fccbe95f6";
   };
 
   outputs =
