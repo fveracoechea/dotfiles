@@ -1,20 +1,19 @@
 {
   lib,
   config,
-  codingAgentPackages,
-  codingAgentSources,
+  codingAgentPkgs,
   ...
 }:
 let
   # Declarative equivalent of `herdr integration install opencode`,
   # which cannot patch the read-only configs home-manager writes.
-  assets = "${codingAgentSources.herdr}/src/integration/assets";
+  assets = "${codingAgentPkgs.herdr}/share/herdr/integrations";
 in
 {
   config = lib.mkIf config.dotfiles.coding-agents.enable {
     programs.herdr = {
       enable = true;
-      package = codingAgentPackages.herdr;
+      package = codingAgentPkgs.herdr;
       settings = {
         onboarding = false;
 

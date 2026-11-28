@@ -26,6 +26,20 @@ assert builtins.elem 19988 homelab.networking.firewall.interfaces.tailscale0.all
 assert !(builtins.elem 19988 homelab.networking.firewall.allowedTCPPorts);
 assert !(home.programs.opencode.settings.mcp.servers ? browse);
 {
+  herdr-assets = pkgs.runCommand "herdr-assets" { } ''
+    ${home.programs.herdr.package}/bin/herdr --version
+    ${serverHome.programs.herdr.package}/bin/herdr --version
+    cmp ${home.xdg.configFile."opencode/skills/herdr".source}/SKILL.md \
+      ${home.programs.herdr.package}/share/skills/herdr/herdr/SKILL.md
+    cmp ${serverHome.xdg.configFile."opencode/skills/herdr".source}/SKILL.md \
+      ${serverHome.programs.herdr.package}/share/skills/herdr/herdr/SKILL.md
+    cmp ${home.xdg.configFile."opencode/herdr-opencode/tui.js".source} \
+      ${home.programs.herdr.package}/share/herdr/integrations/opencode/herdr-tui-session.js
+    cmp ${serverHome.xdg.configFile."opencode/herdr-opencode/tui.js".source} \
+      ${serverHome.programs.herdr.package}/share/herdr/integrations/opencode/herdr-tui-session.js
+    touch $out
+  '';
+
   hunk-skills = pkgs.runCommand "hunk-skills" { } ''
     bundled_skill=$(${hunk}/bin/hunk skill path)
     cmp ${home.xdg.configFile."opencode/skills/hunk-review".source}/SKILL.md "$bundled_skill"

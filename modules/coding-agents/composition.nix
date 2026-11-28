@@ -10,7 +10,6 @@
     codingAgentPkgs = pkgs;
     codingAgentSources = {
       inherit (inputs)
-        herdr
         operator
         operator-agents
         ;

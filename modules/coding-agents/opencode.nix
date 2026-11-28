@@ -11,7 +11,7 @@
       name: "${codingAgentPackages.operator}/share/skills/operator/${name}"
     )
     // {
-      herdr = "${codingAgentSources.herdr}/skills/herdr";
+      herdr = "${codingAgentPkgs.herdr}/share/skills/herdr/herdr";
       hunk-review = "${codingAgentPkgs.hunk}/share/skills/hunk/hunk-review";
     };
   settings = {

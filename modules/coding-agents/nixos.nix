@@ -12,7 +12,6 @@ let
   cfg = config.dotfiles.coding-agents.web;
   codingAgentSources = {
     inherit (inputs)
-      herdr
       operator
       operator-agents
       ;
