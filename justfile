@@ -5,9 +5,10 @@ set positional-arguments
 default:
     @just --list
 
-# Forward local ports 3001 and 3002 to homelab until Ctrl+C.
+# Forward local ports 3001 and 3004 to homelab until Ctrl+C.
 homescreen-tunnel:
-    ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -L 127.0.0.1:3001:127.0.0.1:3001 -L 127.0.0.1:3002:127.0.0.1:3002 homelab
+    ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+    -L 127.0.0.1:3001:127.0.0.1:3001 -L 127.0.0.1:3004:127.0.0.1:3004 homelab
 
 # Build the LG webOS app locally into result-homescreen-tv/.
 homescreen-tv:
