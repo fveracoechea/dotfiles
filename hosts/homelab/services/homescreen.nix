@@ -5,7 +5,6 @@ in
 {
   systemd.tmpfiles.rules = [
     "d /var/lib/homescreen 0700 root root -"
-    "z /var/lib/homescreen/homescreen.env 0600 root root -"
   ];
 
   systemd.services.homescreen = {
