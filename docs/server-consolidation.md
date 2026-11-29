@@ -176,6 +176,47 @@ Review VPS storage and boot behavior against the previous Disko module.
 Complete the desktop Release Channel acceptance under ADR-0007 as well.
 Basic configuration evaluation does not replace the operational acceptance required for that migration.
 
+### Candidate review on 2026-11-28
+
+The candidate locks `nixpkgs-stable` to `3068c73a96a6979ee8e72e7196577d0bd842d412`.
+The [public 26.11 channel](https://channels.nixos.org/nixos-26.11) still publishes `26.11beta392.8ce6465c7afa`.
+Do not treat a branch named `nixos-26.11` as proof of a final release.
+
+Evaluation of the configured service packages gives the following comparison against the historical 2026-11-08 baseline.
+These are package versions, not a verified inventory of the current running services.
+
+| Host    | Package                            | Historical baseline | Candidate |
+| ------- | ---------------------------------- | ------------------- | --------- |
+| Both    | Caddy                              | 2.11.4              | 2.11.9    |
+| Both    | Tailscale                          | 1.102.2             | 1.104.7   |
+| Homelab | AdGuard Home                       | 0.107.78            | 0.107.80  |
+| Homelab | Home Assistant                     | 2026.8.1            | 2026.11.3 |
+| Homelab | Immich server and machine learning | 3.1.0               | 3.4.2     |
+| Homelab | Ollama                             | 0.32.7              | 0.40.17   |
+| Homelab | Paperless                          | 3.0.5               | 3.5.1     |
+| Homelab | Podman                             | 5.8.4               | 6.1.4     |
+| Homelab | PostgreSQL                         | 17.10               | 17.12     |
+| Homelab | Redis                              | 8.8.1               | 8.10.3    |
+| Homelab | Vaultwarden                        | 1.37.1              | 1.37.5    |
+| Homelab | Z-Wave JS                          | 3.9.0               | 3.11.0    |
+| Homelab | pgvector                           | 0.8.6               | 0.8.7     |
+| Homelab | VectorChord                        | 1.1.1               | 1.1.1     |
+| VPS     | Fail2ban                           | 1.1.0               | 1.1.1     |
+| VPS     | Headplane                          | 0.7.0               | 0.8.1     |
+| VPS     | Headscale                          | 0.29.3              | 0.29.8    |
+
+Read-only SSH probes found both servers on `26.11.20260810.2fcb964`, but their active System paths differ from the historical baseline:
+
+- Homelab: `/nix/store/alr7jh6cw9ik71izddp3nwlhmza57r4n-nixos-system-homelab-26.11.20260810.2fcb964`.
+- VPS: `/nix/store/jnzrir2djn1wkrf5j0qvpi4bjnbi7f6y-nixos-system-vps-26.11.20260810.2fcb964`.
+
+The historical baseline remains unchanged.
+Refresh the running service, runtime, extension, and container evidence before accepting the migration.
+No downgrade appears in the table, but compatibility and recovery remain unverified.
+The evaluated VPS filesystems, GRUB devices, EFI support, and initrd LVM settings match the preserved configuration.
+That comparison does not prove successful boot with the replacement Disko module.
+Owner-only System builds, backup restores, desktop boot and session tests, and VPS boot acceptance still block merge.
+
 ## Homescreen
 
 Homescreen runs as `homescreen.service` on `127.0.0.1:3002`.

@@ -1,6 +1,6 @@
 # Hyprland Lua migration
 
-The compositor uses the Hyprland 0.55.4 Lua configuration interface.
+The 26.11 candidate selects Hyprland 0.57.2 and retains the native Lua configuration.
 The four sources in [`modules/hyprland/assets/`](../modules/hyprland/assets/) are `entry.lua`, `settings.lua`, `windowrule.lua`, and `bindings.lua`.
 Home Manager puts the content of `entry.lua` into its generated `hyprland.lua`.
 It installs the other three Lua files beside it, for four installed files in total.
@@ -14,10 +14,10 @@ Home Manager substitutes its store path into `settings.lua` during installation.
 This does not install a fifth file under `hypr/` or require a JSON bridge.
 To change monitors, edit `modules/hyprland/assets/settings.lua` and rebuild.
 `windowrule.lua` declares window behavior and `bindings.lua` declares the keyboard and mouse shortcuts.
-The launcher and clipboard bindings call DankMaterialShell.
+The launcher and clipboard bindings call Dux Shell through its retained `dms` command.
 
-Home Manager also owns Hypridle, Hyprpaper, cursor settings, and DankMaterialShell's personal settings.
-NixOS enables `programs.dms-shell` and supplies DMS, Quickshell, and their runtime dependencies from the Release Channel.
+Home Manager also owns Hypridle, Hyprpaper, cursor settings, and Dux Shell's personal settings.
+NixOS enables `programs.dux-shell` and supplies Dux Shell, Quickshell, and their runtime dependencies from the Release Channel.
 There is no separate upstream DMS flake input.
 The System module applies a local QML patch to the Release Channel's DMS package to retain the bar-width cap.
 UWSM controls the graphical session target; Home Manager does not stop or start it from Hyprland's Lua config.
@@ -27,15 +27,19 @@ The service starts only after the UWSM Hyprland session target is active.
 When Hex is enabled, Hyprland also selects that exact target for Hex by default.
 Hex remains independently optional and can use an explicit upstream target override.
 Home Manager writes JSON with `builtins.toJSON` through `xdg.configFile` and `xdg.stateFile`.
-DMS 1.4.6 reads `DankMaterialShell/settings.json` and `DankMaterialShell/clsettings.json` under `$XDG_CONFIG_HOME`.
+Home Manager retains `DankMaterialShell/settings.json` and `DankMaterialShell/clsettings.json` under `$XDG_CONFIG_HOME`.
 Its `DankMaterialShell/session.json` lives under `$XDG_STATE_HOME`.
+Dux Shell migrates the legacy directories to `dms` and leaves compatibility symlinks, so later Home Manager activations still update its settings.
+If both directory names already exist independently, resolve conflicting files before starting the newer shell.
+On 2026-11-28, the inspected desktop already has both legacy directories symlinked to `dms`.
 These files are store-backed; change managed preferences in Nix rather than through the DMS settings UI.
-The current Release Channel downgrade selects DMS 1.4.6 and Quickshell 0.3.0 instead of DMS 2.1.1 and Quickshell 0.3.2.
-The width patch targets 1.4.6's bar inset instead of the newer bar implementation.
+The shell migrates the managed version-5 settings in memory, even when it cannot persist them.
+The 26.11 candidate selects Dux Shell 2.1.2 and Quickshell 0.3.2 instead of DMS 1.4.6 and Quickshell 0.3.0.
+The width patch targets `quickshell/Modules/DBar/DBarBody.qml` before the package embeds its QML sources.
 The bar stays centered at 1896 pixels on 5120- and 2560-pixel displays and fills narrower displays.
 `barConfigs[].barMaxLength` controls the cap; zero disables it without changing upstream spacing behavior.
-Newer-only settings, including connected-frame preferences, can be ignored by this version.
-The NixOS DMS module also enables AccountsService, power-profiles-daemon, and I2C support by default.
+Connected-frame behavior, settings retention, and the width cap require owner-run validation with the newer shell.
+The NixOS Dux Shell module enables AccountsService and I2C support, but does not enable power-profiles-daemon.
 Hypridle asks DMS to lock after 15 minutes and suspends after 30 minutes.
 Neither Ultrashell nor Hyprlock is part of this configuration.
 
@@ -102,7 +106,7 @@ hyprctl workspacerules -j
 systemctl --user status wayland-session@hyprland.desktop.target hypridle.service hyprpaper.service dms.service --no-pager
 ```
 
-Confirm version 0.55.4, no config errors, five persistent workspaces, DP-1 at its preferred mode, and HDMI-A-1 disabled.
+Confirm version 0.57.2, no config errors, five persistent workspaces, DP-1 at its preferred mode, and HDMI-A-1 disabled.
 For a single input, expect the G95SC's full 5120x1440 resolution.
 Check `currentFormat` in `hyprctl monitors all -j`; a 10-bit format has `2101010` in its name, unlike the old `XRGB8888` format.
 The parser check cannot prove that the DisplayPort link negotiates 10-bit output.

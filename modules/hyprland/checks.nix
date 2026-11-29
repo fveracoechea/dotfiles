@@ -12,7 +12,7 @@ in
       inherit (desktop.programs.hyprland) enable withUWSM;
       home = home.wayland.windowManager.hyprland.enable;
       shell = {
-        inherit (desktop.programs.dms-shell)
+        inherit (desktop.programs.dux-shell)
           enable
           package
           quickshell

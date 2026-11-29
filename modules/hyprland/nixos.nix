@@ -22,9 +22,9 @@
       portalPackage = pkgs.xdg-desktop-portal-hyprland;
     };
 
-    programs.dms-shell = {
+    programs.dux-shell = {
       enable = true;
-      package = pkgs.dms-shell.overrideAttrs (old: {
+      package = pkgs.dux-shell.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
           chmod -R u+w ../quickshell/Modules/DBar
           ${pkgs.patch}/bin/patch --directory=../quickshell --fuzz=0 -p2 < ${./dms-bar-max-width.patch}

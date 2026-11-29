@@ -73,8 +73,8 @@ nix flake update nixpkgs-latest
 # Move all Systems. Review service changes and test the desktop.
 nix flake update nixpkgs-stable
 
-# One tool only, when it has its own input.
-nix flake update herdr
+# One independently locked module input.
+nix flake update hex
 ```
 
 When a release lands, change `nixpkgs-stable` to `nixos-YY.MM` before updating that input.
@@ -84,11 +84,11 @@ Wait for the final release, refresh the lock, and review service compatibility a
 ### Window management and desktop
 
 - **[Hyprland](https://hyprland.org/)**: Dynamic tiling Wayland compositor
-- **[DankMaterialShell](https://danklinux.com/)**: Desktop shell, launcher, notifications, clipboard, and lock screen
+- **[Dux Shell](https://duxlabs.dev/)**: Desktop shell, launcher, notifications, clipboard, and lock screen
 - **[Ly](https://github.com/fairyglade/ly)**: Display manager for UWSM-managed Hyprland and Steam sessions on NixOS
 - **[Ghostty](https://mitchellh.com/ghostty)**: Fast, GPU-accelerated terminal emulator
 
-NixOS owns DankMaterialShell and Quickshell on the Release Channel, even when it means a downgrade.
+NixOS owns Dux Shell and Quickshell on the Release Channel, even when it means a downgrade.
 Home Manager writes personal DMS JSON settings without installing a second shell package or service.
 See [the desktop shell configuration](docs/hyprland-summary.md) for downgrade limitations and activation checks.
 
