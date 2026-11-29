@@ -203,6 +203,8 @@ TMDB_API_ACCESS_TOKEN=your-tmdb-api-read-access-token
 Keep the directory and file owned by root.
 Systemd reads this file before starting the dynamic service user.
 The packaged server does not load `.env` files itself.
+Optionally add `ZIP_CODE=12345` with your five-digit US ZIP to enable weather.
+Without `ZIP_CODE`, the app omits weather.
 After editing an existing file, run `sudo systemctl restart homescreen`.
 
 The private Homescreen flake uses GitHub SSH authentication and an immutable revision.
@@ -215,7 +217,7 @@ Build the TV app locally from this dotfiles checkout:
 just homescreen-tv
 ```
 
-The IPK is `result-homescreen-tv/com.homescreen.launcher_0.1.0_all.ipk`.
+The IPK is `result-homescreen-tv/com.homescreen.launcher_0.2.0_all.ipk`.
 It uses `https://homescreen.veracoechea.com` and contains no server secrets.
 Install it through Dev Manager after approving TV access.
 This recipe builds only the app; it does not install it or activate homelab services.
