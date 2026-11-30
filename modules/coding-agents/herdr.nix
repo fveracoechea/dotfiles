@@ -10,6 +10,8 @@ let
   assets = "${codingAgentPkgs.herdr}/share/herdr/integrations";
 in
 {
+  imports = [ ./herdr-extensions.nix ];
+
   config = lib.mkIf config.dotfiles.coding-agents.enable {
     programs.herdr = {
       enable = true;

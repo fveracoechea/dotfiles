@@ -45,6 +45,23 @@ Its package supplies the Herdr skill and OpenCode TUI integration under `share/s
 The capability check evaluates both hosts' OpenCode package, settings, CLI preferences, validation options, and Herdr settings, plus homelab's shared service and proxy.
 It does not execute the applications.
 
+### Herdr TUI shortcuts
+
+Home Manager registers the pinned `herdr-nvim` and `herdr-gitview` TUI extensions when Neovim is enabled.
+It leaves existing manual registrations alone.
+The extensions use Home Manager's Neovim, including its shared configuration.
+The Neovim annotation plugin is already in the shared plugin lock.
+The `herdr-extensions` flake check exercises both binaries and registration in an isolated plugin registry.
+
+| Shortcut                 | Action                           |
+| ------------------------ | -------------------------------- |
+| `Ctrl+b`, then `Shift+e` | Toggle the Neovim sidebar        |
+| `Ctrl+b`, then `Shift+o` | Pick a file to open in Neovim    |
+| `Ctrl+b`, then `Shift+v` | Toggle the Git view sidebar      |
+| `Ctrl+b`, then `Shift+b` | Open or jump to the Git view tab |
+
+Use `herdr server reload-config` after Home Manager activation if you have a Herdr session open.
+
 ## Historical preservation evidence
 
 `checks/server-baseline.json` remains the immutable historical server control.

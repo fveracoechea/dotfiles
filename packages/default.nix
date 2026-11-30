@@ -9,7 +9,9 @@
   browse = pkgs.callPackage ./browse.nix { };
   dev-manager-desktop =
     inputs.dev-manager-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  herdr-gitview = pkgs.callPackage ./herdr-gitview.nix { };
   herdr-nvim = pkgs.callPackage ./herdr-nvim.nix { };
+  herdr-nvim-tui = pkgs.callPackage ./herdr-nvim-tui.nix { };
   homescreen-server = inputs.homescreen.packages.${pkgs.stdenv.hostPlatform.system}.app-server;
   homescreen-tv = inputs.homescreen.packages.${pkgs.stdenv.hostPlatform.system}.tv-ipk;
   operator = inputs.operator.packages.${pkgs.stdenv.hostPlatform.system}.default;

@@ -11,6 +11,16 @@ let
   hunk = pkgs.lib.findFirst (
     package: pkgs.lib.getName package == "hunk"
   ) (throw "Hunk is missing from the desktop Home packages") home.home.packages;
+  manualNvimExtension = pkgs.writeTextDir "share/herdr/plugins/chmarax.herdr-nvim/herdr-plugin.toml" ''
+    id = "chmarax.herdr-nvim"
+    name = "Previous Neovim extension"
+    version = "0.1.0"
+    min_herdr_version = "0.7.5"
+    platforms = ["linux"]
+  '';
+  previousNvimExtension = pkgs.runCommand "herdr-nvim-tui-0.1.0" { } ''
+    cp -r ${manualNvimExtension} "$out"
+  '';
 in
 assert !homelab.dotfiles.coding-agents.web.enable;
 assert !(homelab.systemd.services ? opencode-web);
@@ -39,6 +49,53 @@ assert !(home.programs.opencode.settings.mcp.servers ? browse);
       ${serverHome.programs.herdr.package}/share/herdr/integrations/opencode/herdr-tui-session.js
     touch $out
   '';
+
+  herdr-extensions =
+    pkgs.runCommand "herdr-extensions"
+      {
+        nativeBuildInputs = [
+          pkgs.git
+          pkgs.jq
+        ];
+      }
+      ''
+        export HOME="$TMPDIR/home"
+        export XDG_CONFIG_HOME="$HOME/.config" XDG_STATE_HOME="$HOME/.local/state"
+        export HERDR_SOCKET_PATH="$TMPDIR/no-server.sock"
+        mkdir -p "$HOME"
+        herdr=${pkgs.lib.getExe home.programs.herdr.package}
+        run() { "$@"; }
+
+        ${home.home.activation.herdrExtensions.data}
+        nvimRoot=$("$herdr" plugin list --plugin chmarax.herdr-nvim --json | jq -er '
+          .result.plugins[0] | select(.enabled and .version == "1.3.1")
+          | select([.actions[].id] | index("toggle") and index("pick-file")) | .plugin_root
+        ')
+        gitRoot=$("$herdr" plugin list --plugin chmarax.gitview --json | jq -er '
+          .result.plugins[0] | select(.enabled and .version == "0.6.0")
+          | select([.actions[].id] | index("toggle") and index("toggle-tab")) | .plugin_root
+        ')
+        test -f "$nvimRoot/lua/herdr-nvim/init.lua"
+        status=0
+        "$nvimRoot/bin/herdr-nvim" 2> nvim-usage || status=$?
+        test "$status" -eq 2
+        grep -q 'usage: herdr-nvim' nvim-usage
+        git init -q repo
+        touch repo/new-file
+        HERDR_PLUGIN_ROOT="$gitRoot" "$gitRoot/herdr/run.sh" json status --repo "$PWD/repo" \
+          | jq -e 'any(.sections[].files[]; .path == "new-file")'
+
+        "$herdr" plugin link ${previousNvimExtension}/share/herdr/plugins/chmarax.herdr-nvim --disabled >/dev/null
+        ${serverHome.home.activation.herdrExtensions.data}
+        "$herdr" plugin list --plugin chmarax.herdr-nvim --json \
+          | jq -e '.result.plugins[0] | .version == "1.3.1" and (.enabled | not)'
+
+        "$herdr" plugin link ${manualNvimExtension}/share/herdr/plugins/chmarax.herdr-nvim --disabled >/dev/null
+        ${home.home.activation.herdrExtensions.data}
+        "$herdr" plugin list --plugin chmarax.herdr-nvim --json \
+          | jq -e '.result.plugins[0] | .version == "0.1.0" and (.enabled | not)'
+        touch "$out"
+      '';
 
   hunk-skills = pkgs.runCommand "hunk-skills" { } ''
     bundled_skill=$(${hunk}/bin/hunk skill path)
