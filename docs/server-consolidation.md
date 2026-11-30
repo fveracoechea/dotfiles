@@ -217,6 +217,19 @@ The evaluated VPS filesystems, GRUB devices, EFI support, and initrd LVM setting
 That comparison does not prove successful boot with the replacement Disko module.
 Owner-only System builds, backup restores, desktop boot and session tests, and VPS boot acceptance still block merge.
 
+### Readiness update on 2026-11-29
+
+The public channel now serves `26.11beta506.113c61690ba6`, not the final release.
+Keep the candidate lock unchanged until then.
+After release, run `nix flake update nixpkgs-stable` and repeat the checks against the new lock.
+
+Both servers still report `26.11.20260810.2fcb964`, and all probed service units were active.
+Homelab's active generation changed since the previous check; the VPS generation did not.
+The installed package versions for the services and PostgreSQL extensions in the table still match the historical baseline.
+The VPS responded over direct SSH without relying on the mesh.
+These probes did not verify privileged process executable paths, live database extensions, or the running container digest.
+They also did not verify restore, console access, or boot acceptance.
+
 ## Homescreen
 
 Homescreen runs as `homescreen.service` on `127.0.0.1:3002`.
