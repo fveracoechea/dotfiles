@@ -53,12 +53,12 @@ The extensions use Home Manager's Neovim, including its shared configuration.
 The Neovim annotation plugin is already in the shared plugin lock.
 The `herdr-extensions` flake check exercises both binaries and registration in an isolated plugin registry.
 
-| Shortcut                 | Action                           |
-| ------------------------ | -------------------------------- |
-| `Ctrl+b`, then `Shift+e` | Toggle the Neovim sidebar        |
-| `Ctrl+b`, then `Shift+o` | Pick a file to open in Neovim    |
-| `Ctrl+b`, then `Shift+v` | Toggle the Git view sidebar      |
-| `Ctrl+b`, then `Shift+b` | Open or jump to the Git view tab |
+| Shortcut           | Action                           |
+| ------------------ | -------------------------------- |
+| `Ctrl+b`, then `i` | Toggle the Neovim sidebar        |
+| `Ctrl+b`, then `f` | Pick a file to open in Neovim    |
+| `Ctrl+b`, then `m` | Toggle the Git view sidebar      |
+| `Ctrl+b`, then `t` | Open or jump to the Git view tab |
 
 Use `herdr server reload-config` after Home Manager activation if you have a Herdr session open.
 

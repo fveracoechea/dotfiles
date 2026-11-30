@@ -55,25 +55,25 @@ in
         '';
         programs.herdr.settings.keys.command = [
           {
-            key = "prefix+shift+e";
+            key = "prefix+i";
             type = "plugin_action";
             command = "chmarax.herdr-nvim.toggle";
             description = "Neovim sidebar";
           }
           {
-            key = "prefix+shift+o";
+            key = "prefix+f";
             type = "plugin_action";
             command = "chmarax.herdr-nvim.pick-file";
             description = "Find a file in Neovim";
           }
           {
-            key = "prefix+shift+v";
+            key = "prefix+m";
             type = "plugin_action";
             command = "chmarax.gitview.toggle";
             description = "Git view sidebar";
           }
           {
-            key = "prefix+shift+b";
+            key = "prefix+t";
             type = "plugin_action";
             command = "chmarax.gitview.toggle-tab";
             description = "Git view tab";
