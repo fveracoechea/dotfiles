@@ -15,7 +15,7 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs-latest";
 
-    neovim.url = "github:fveracoechea/neovim/3bff743059728e3b4dbec9c86a1fcbba0b61aebd";
+    neovim.url = "github:fveracoechea/neovim/f14866065adcfa8983d8e0ca33a795521497264b";
     neovim.inputs.nixpkgs.follows = "nixpkgs-latest";
     neovim.inputs.home-manager.follows = "home-manager";
 
