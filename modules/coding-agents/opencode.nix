@@ -16,7 +16,7 @@
     };
   settings = {
     update = "disable";
-    model = "openai/gpt-6.1-sol";
+    model = "openai/gpt-6.2-sol";
     formatter = {
       oxfmt = {
         command = [
@@ -57,7 +57,7 @@
     };
     agents = {
       plan.disabled = true;
-      build.model = "openai/gpt-6.1-sol#medium";
+      build.model = "openai/gpt-6.2-sol#medium";
       super.model = "openai/gpt-6.1-sol#medium";
       worker.model = "openai/gpt-6.1-sol#medium";
     };

@@ -158,17 +158,17 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795889691,
-        "narHash": "sha256-tOQ1Z1fYHUhc+HWgqun4iESiTYmNUOAm7u+kqrgzHOA=",
+        "lastModified": 1795911095,
+        "narHash": "sha256-Yx3LajW95wHH6YgbKFDrdM/qJGEZMCK4nu/CJmyddoE=",
         "ref": "main",
-        "rev": "5fbc8bd17ea2464ca591d741e6764e5fccbe95f6",
-        "revCount": 245,
+        "rev": "54addf1c9f480effc351af9f1cd4b324bf053f32",
+        "revCount": 272,
         "type": "git",
         "url": "ssh://git@github.com/fveracoechea/homescreen"
       },
       "original": {
         "ref": "main",
-        "rev": "5fbc8bd17ea2464ca591d741e6764e5fccbe95f6",
+        "rev": "54addf1c9f480effc351af9f1cd4b324bf053f32",
         "type": "git",
         "url": "ssh://git@github.com/fveracoechea/homescreen"
       }
