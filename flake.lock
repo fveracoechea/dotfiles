@@ -96,11 +96,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1782949081,
-        "narHash": "sha256-vp6Y/Grm98ESt6ceOkWiHWyZRDV3J1RID4w+6NWK9yA=",
+        "lastModified": 1793576659,
+        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "17c9d6cdfc60c64f4ee8d306f9bc0b4ccb51481e",
+        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
         "type": "github"
       },
       "original": {
@@ -274,16 +274,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1794444586,
-        "narHash": "sha256-d9zM/j1o+R6fCTftIZsbWytOk7hj4ebC4+GAwq6/iu8=",
+        "lastModified": 1796154099,
+        "narHash": "sha256-yMGcFZN2U1FLZ1Nz2iCQNzjjWN5OoE6bkX1MsnrqHA8=",
         "owner": "fveracoechea",
         "repo": "operator",
-        "rev": "f9bb488e805f36e31c8392d1449a857d9bb5846e",
+        "rev": "bc8b6fc990554eef92657d3c4cb68ec016819b38",
         "type": "github"
       },
       "original": {
         "owner": "fveracoechea",
-        "ref": "v2.3.2",
+        "ref": "v3.1.3",
         "repo": "operator",
         "type": "github"
       }
@@ -291,16 +291,16 @@
     "operator-agents": {
       "flake": false,
       "locked": {
-        "lastModified": 1794444586,
-        "narHash": "sha256-d9zM/j1o+R6fCTftIZsbWytOk7hj4ebC4+GAwq6/iu8=",
+        "lastModified": 1796154099,
+        "narHash": "sha256-yMGcFZN2U1FLZ1Nz2iCQNzjjWN5OoE6bkX1MsnrqHA8=",
         "owner": "fveracoechea",
         "repo": "operator",
-        "rev": "f9bb488e805f36e31c8392d1449a857d9bb5846e",
+        "rev": "bc8b6fc990554eef92657d3c4cb68ec016819b38",
         "type": "github"
       },
       "original": {
         "owner": "fveracoechea",
-        "ref": "v2.3.2",
+        "ref": "v3.1.3",
         "repo": "operator",
         "type": "github"
       }
@@ -403,11 +403,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1784369104,
-        "narHash": "sha256-47cxbcZODibHv3rELFQ9vZly0vUNkND/atn/U7HLeb0=",
+        "lastModified": 1791885023,
+        "narHash": "sha256-C3alQ2MEt0zVrUSho5NUDo3jmhbff72++bfwoqT9Omo=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "df3c0640565d04a0261253cdd89fce78ec50168a",
+        "rev": "0d6d739a833ba9a9c93034862e4a7b061a062a1c",
         "type": "github"
       },
       "original": {

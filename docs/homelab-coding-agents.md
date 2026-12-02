@@ -5,7 +5,7 @@ Its Home uses the same current Home Manager, shared modules, and Latest Channel 
 Only its System dependencies remain frozen under ADR-0008.
 Unrelated desktop behavior must remain unchanged.
 The recovered content includes main's native supervisor/worker modes and OpenAI compaction policy, with a 25% buffer and 20000 kept tokens.
-Operator and its coupled agent prompts use the authorized stable v2.3.2 release.
+Operator and its coupled agent prompts use the stable `v3.1.3` release.
 Herdr notification sound is disabled without changing its visual notification policy.
 These ordinary content edits do not resolve the root PR's separate Git ancestry conflict or establish default-branch readiness before landing.
 
