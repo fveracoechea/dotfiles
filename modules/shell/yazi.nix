@@ -11,7 +11,6 @@ let
     rev = "baaf5d1c9427b836fbefd126aa855f9eab7a9d0d";
     hash = "sha256-L6SApM07CSQk0znEsFP8WaxW+ZHcindXo612r1XcwIg=";
   };
-  themePath = theme + "/themes/mocha/catppuccin-mocha-blue.toml";
 in
 {
   options.dotfiles.yazi.enable = lib.mkEnableOption "yazi terminal file manager";
@@ -19,13 +18,13 @@ in
   config = lib.mkIf config.dotfiles.yazi.enable {
     home.packages = with pkgs; [ mediainfo ];
 
+    xdg.configFile."yazi/theme.toml".source = "${theme}/themes/mocha/catppuccin-mocha-blue.toml";
+
     programs.yazi = {
       enable = true;
       package = pkgs.yazi;
       enableZshIntegration = true;
       shellWrapperName = "y";
-
-      theme = fromTOML (builtins.readFile themePath);
 
       plugins = with pkgs.yaziPlugins; {
         inherit

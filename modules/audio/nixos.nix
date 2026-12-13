@@ -16,9 +16,10 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
       wireplumber.enable = true;
     };
+
+    environment.systemPackages = [ config.services.pipewire.package.jack ];
 
     # PipeWire requires this to be false
     services.pulseaudio.enable = false;
