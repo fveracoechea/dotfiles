@@ -46,6 +46,22 @@
     glow
   ];
 
+  programs.opencode.settings.mcp.servers.browse = {
+    type = "local";
+    command = [
+      "${pkgs.openssh}/bin/ssh"
+      "-T"
+      "-o"
+      "BatchMode=yes"
+      "-o"
+      "StrictHostKeyChecking=yes"
+      "-o"
+      "ConnectTimeout=5"
+      "homelab"
+      "exec env OPENCODE_BROWSER_AUTO_UPDATE=off OPENCODE_BROWSER_PORT=19988 browse mcp"
+    ];
+  };
+
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;

@@ -8,6 +8,7 @@ let
   serverHome = homelab.home-manager.users.fveracoechea;
   sharedService = serverHome.systemd.user.services.opencode;
   browse = serverHome.programs.opencode.settings.mcp.servers.browse;
+  desktopBrowse = home.programs.opencode.settings.mcp.servers.browse;
   hunk = pkgs.lib.findFirst (
     package: pkgs.lib.getName package == "hunk"
   ) (throw "Hunk is missing from the desktop Home packages") home.home.packages;
@@ -34,7 +35,8 @@ assert
   (builtins.fromJSON serverHome.xdg.configFile."browse/config.json".text).hostname == "0.0.0.0";
 assert builtins.elem 19988 homelab.networking.firewall.interfaces.tailscale0.allowedTCPPorts;
 assert !(builtins.elem 19988 homelab.networking.firewall.allowedTCPPorts);
-assert !(home.programs.opencode.settings.mcp.servers ? browse);
+assert desktopBrowse.type == "local";
+assert builtins.elem "homelab" desktopBrowse.command;
 {
   herdr-assets = pkgs.runCommand "herdr-assets" { } ''
     ${home.programs.herdr.package}/bin/herdr --version

@@ -153,8 +153,8 @@ Sources: <https://opencode.ai/v2/docs/cli/web>, <https://opencode.ai/v2/docs/tro
 
 Homelab's configuration includes Browse 0.5.1 for the personal OpenCode service.
 The custom package pins upstream's static Linux musl binary and its SHA-256.
-Desktop agents remain unchanged.
-The owner deferred activation on 2026-11-23; deployment and browser pairing remain pending.
+Desktop OpenCode uses the same relay and Chrome profile through `browse mcp` over the existing `homelab` SSH alias.
+The desktop MCP needs non-interactive SSH access to homelab with a known host key.
 
 `hosts/homelab/services/browse.nix` owns the MCP entry, relay configuration, and firewall rule.
 Browse starts its relay on demand; no separate systemd service or browser runs on homelab.
@@ -165,7 +165,7 @@ Update the package through Nix and run `browse restart` after a version change.
 Browse's setup status can report "not installed" because its installer did not run.
 Use the MCP connection and browser status to verify this Nix-managed setup.
 
-After the owner deploys the flake:
+To pair a Chrome profile for the first time:
 
 1. Install the Browse extension in desktop Chrome. `ssh homelab browse extension` prints its Chrome Web Store link.
 2. Run `ssh homelab tailscale ip -4` to get the relay's tailnet address.
@@ -179,7 +179,7 @@ Keep pairing keys and relay tokens in the user's private runtime directories, ne
 Do not run `browse install`; it can create an unmanaged copy and edit the generated OpenCode configuration.
 The hostname file is Nix-managed, so change its listener setting in the flake rather than with `browse set hostname`.
 One extension instance connects to one relay at a time.
-This setup gives homelab agents access to the paired desktop Chrome profile's signed-in sites.
+Both desktop and homelab agents have access to the paired Chrome profile's signed-in sites.
 
 Sources: [Browse setup and security](https://github.com/anomalyco/browse/tree/v0.5.1#readme), [stable release manifest](https://anoma.ly/release/browse/cli/stable.json).
 
