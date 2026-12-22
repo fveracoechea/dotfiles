@@ -5,11 +5,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "browse";
-  version = "0.1.5";
+  version = "0.5.1";
 
   src = fetchurl {
-    url = "https://anoma.ly/release/browse/files/47b34fd98912c09728d5385ef3aa712f86f5fe3dfee86ead38ed645a29d95d19/opencode-browse-linux-x64-musl-${finalAttrs.version}.tgz";
-    hash = "sha256-R7NP2YkSwJco1The86pxL4b1/j3+6G6tOO1kWinZXRk=";
+    url = "https://anoma.ly/release/browse/files/d83a9c58e1e87862627752d72f4998d62f382baa3e39145af7e001b42d0b2845/opencode-browse-linux-x64-musl-${finalAttrs.version}.tgz";
+    hash = "sha256-2DqcWOHoeGJid1LXL0mY1i84K6o+ORRa9+ABtC0LKEU=";
   };
 
   sourceRoot = "package";

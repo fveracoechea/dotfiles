@@ -151,7 +151,7 @@ Sources: <https://opencode.ai/v2/docs/cli/web>, <https://opencode.ai/v2/docs/tro
 
 ## Browse relay
 
-Homelab's configuration includes Browse 0.1.5 for the personal OpenCode service.
+Homelab's configuration includes Browse 0.5.1 for the personal OpenCode service.
 The custom package pins upstream's static Linux musl binary and its SHA-256.
 Desktop agents remain unchanged.
 The owner deferred activation on 2026-11-23; deployment and browser pairing remain pending.
@@ -181,7 +181,7 @@ The hostname file is Nix-managed, so change its listener setting in the flake ra
 One extension instance connects to one relay at a time.
 This setup gives homelab agents access to the paired desktop Chrome profile's signed-in sites.
 
-Sources: [Browse setup and security](https://github.com/anomalyco/browse/tree/v0.1.5#readme), [stable release manifest](https://anoma.ly/release/browse/cli/stable.json).
+Sources: [Browse setup and security](https://github.com/anomalyco/browse/tree/v0.5.1#readme), [stable release manifest](https://anoma.ly/release/browse/cli/stable.json).
 
 ## Deployment verification
 
