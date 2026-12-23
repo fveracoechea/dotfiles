@@ -18,10 +18,7 @@ let
       codingAgentMcpPackage
       ;
   };
-  upstreamThemes = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/anomalyco/opencode/v2.6.7/packages/cli-rs/crates/ui/src/theme/generated/themes.json";
-    hash = "sha256-GYvoqS9smC2BCc25Ma3XYZ/jVRFYgqETQ4s9Q1X5Jt0=";
-  };
+  upstreamThemes = "${config.programs.opencode.package.src}/packages/cli-rs/crates/ui/src/theme/generated/themes.json";
   transparentCatppuccin =
     pkgs.runCommand "opencode-catppuccin-system.json" { nativeBuildInputs = [ pkgs.jq ]; }
       ''
