@@ -20,7 +20,6 @@ let
   '';
 in
 {
-  inherit operatorSkills;
   skills = operatorSkills // {
     herdr = "${codingAgentPkgs.herdr}/share/skills/herdr/herdr";
     hunk-review = "${codingAgentPkgs.hunk}/share/skills/hunk/hunk-review";

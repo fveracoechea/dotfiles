@@ -17,11 +17,6 @@ let
       ;
   };
   operator = codingAgentPackages.operator;
-  editTools = "Write|Edit|MultiEdit|NotebookEdit";
-  hooks = map (name: {
-    type = "command";
-    command = "${lib.getExe operator} claude-hooks ${name}";
-  });
   upstreamThemes = "${config.programs.opencode.package.src}/packages/cli-rs/crates/ui/src/theme/generated/themes.json";
   transparentCatppuccin =
     pkgs.runCommand "opencode-catppuccin-system.json" { nativeBuildInputs = [ pkgs.jq ]; }
@@ -71,40 +66,6 @@ in
       validateFiles = {
         config = true;
         cli = true;
-      };
-    };
-
-    programs.claude-code = {
-      enable = true;
-      package = codingAgentPkgs.claude-code;
-      skills = opencode.operatorSkills;
-      settings.hooks = {
-        PreToolUse = [
-          {
-            matcher = "Bash";
-            hooks = hooks [
-              "block-prettier"
-              "bun-only"
-              "bun-run-test"
-              "no-co-authored-by"
-            ];
-          }
-          {
-            matcher = "Skill|${editTools}";
-            hooks = hooks [ "adr-gate" ];
-          }
-        ];
-        PostToolUse = [
-          {
-            matcher = editTools;
-            hooks = hooks [
-              "format-on-save"
-              "structure"
-              "code-style"
-            ];
-          }
-        ];
-        SessionEnd = [ { hooks = hooks [ "adr-gate" ]; } ];
       };
     };
   };

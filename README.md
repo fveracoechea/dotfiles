@@ -137,9 +137,9 @@ The sandboxed flake smoke check uses the shared module's generated Home Manager 
 
 OpenCode comes from the Latest Channel's nixpkgs package, with Home Manager schema validation enabled.
 Operator comes directly from its upstream flake, pinned to release `v4.0.0`.
-Home Manager installs its skills for OpenCode and Claude Code and wires the Claude Code hooks and Herdr plugin from the same package.
+Home Manager installs its OpenCode skills and Herdr plugin from the same package.
 Operator's OpenCode plugin registers its domain-specific agents, policies, and workflow tools.
-The default OpenCode model is unchanged and the built-in `plan` agent is disabled.
+The default OpenCode model is `openai/gpt-6.2-sol`; OpenRouter is configured for optional use. The built-in `plan` agent is disabled.
 The coding-agent capability declares `nix-mcp` globally with an absolute Nix executable path.
 It installs official NixOS/nixfmt and oxfmt and explicitly enables their OpenCode V2 formatter commands.
 Nix files use nixfmt. OpenCode runs project-local oxfmt under Bun when available and otherwise uses the Nix oxfmt.
