@@ -146,7 +146,8 @@ Nix files use nixfmt. OpenCode runs project-local oxfmt under Bun when available
 The external Neovim pin also selects nixfmt and imports its separately approved Biome, isort, Black and CodeSnap removal.
 
 See [Upgrading to Operator 4.0.0](https://github.com/fveracoechea/operator/blob/v4.0.0/docs/upgrading-to-4.md) for old installations.
-For live Operator agents and workflows, follow the [Claude Agent sign-in instructions](https://github.com/fveracoechea/operator/blob/v4.0.0/docs/opencode-setup.md#claude-agent).
+Starting with Operator 4.0.2, direct Operator agents use OpenCode's default model and existing provider connection. On these hosts that means the OpenAI subscription signed in through OpenCode.
+Earlier Operator releases, including the current pin, default to Claude for direct agents. Model-backed workflows still use their own model selection; reusing the OpenCode sign-in for workflows is tracked in [OpenCode #75721](https://github.com/anomalyco/opencode/issues/75721).
 
 ### Voice dictation
 
