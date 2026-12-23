@@ -1,0 +1,32 @@
+{
+  bun,
+  fetchurl,
+  lib,
+  stdenvNoCC,
+}:
+let
+  version = "1.5.0";
+  hashes = {
+    aarch64-darwin = "sha256-8ZTCyXwYzzseVbW+hrzG8x2PthThltomaYbfRAJ+bmc=";
+    aarch64-linux = "sha256-JPAjC8twdHz0iSAZeiK6TgV9Z2NjgaOnZLanf3Bi8Vk=";
+    x86_64-linux = "sha256-leV+7L4V1FcLA1O60Onu4zZWyKTlM67oZ3ga2+LacB0=";
+  };
+in
+if lib.versionAtLeast bun.version version then
+  bun
+else
+  bun.overrideAttrs (
+    final: previous: {
+      inherit version;
+      src = final.passthru.sources.${stdenvNoCC.hostPlatform.system};
+      passthru = previous.passthru // {
+        sources = lib.mapAttrs (
+          system: hash:
+          fetchurl {
+            inherit hash;
+            inherit (previous.passthru.sources.${system}) urls;
+          }
+        ) hashes;
+      };
+    }
+  )

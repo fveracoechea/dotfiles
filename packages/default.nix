@@ -11,6 +11,7 @@ in
 {
   inherit herdr-nvim-tui;
   browse = pkgs.callPackage ./browse.nix { };
+  bun = pkgs.callPackage ./bun.nix { };
   dev-manager-desktop =
     inputs.dev-manager-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default;
   herdr-gitview = pkgs.callPackage ./herdr-gitview.nix { };
