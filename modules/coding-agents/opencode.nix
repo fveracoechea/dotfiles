@@ -12,7 +12,7 @@ let
     dir="''${file%/*}"
     while [ -n "$dir" ]; do
       if [ -x "$dir/node_modules/.bin/oxfmt" ]; then
-        exec ${lib.getExe codingAgentPkgs.bun} --bun "$dir/node_modules/.bin/oxfmt" --no-error-on-unmatched-pattern "$1"
+        exec ${lib.getExe codingAgentPackages.bun} --bun "$dir/node_modules/.bin/oxfmt" --no-error-on-unmatched-pattern "$1"
       fi
       dir="''${dir%/*}"
     done

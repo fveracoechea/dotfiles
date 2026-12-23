@@ -44,7 +44,7 @@ in
       "${operator}/share/opencode/plugins/operator.ts";
     home.packages = with codingAgentPkgs; [
       operator
-      bun
+      codingAgentPackages.bun
       python3
       nixd
       nixfmt

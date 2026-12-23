@@ -99,7 +99,7 @@ in
         nixfmt
         typescript-language-server
         oxfmt
-        bun
+        codingAgentPackages.bun
         lsof
         codingAgentMcpPackage
         codingAgentPackages.operator
