@@ -8,12 +8,6 @@
 { pkgs, ... }: {
   _module.args = {
     codingAgentPkgs = pkgs;
-    codingAgentSources = {
-      inherit (inputs)
-        operator
-        operator-agents
-        ;
-    };
     codingAgentPackages = import ../../packages { inherit inputs pkgs; };
     # Channel Hold: the Latest Channel failure is documented in home.nix.
     codingAgentMcpPackage = (stablePkgsFor pkgs.stdenv.hostPlatform.system).mcp-nixos;

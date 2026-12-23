@@ -10,12 +10,6 @@
 }:
 let
   cfg = config.dotfiles.coding-agents.web;
-  codingAgentSources = {
-    inherit (inputs)
-      operator
-      operator-agents
-      ;
-  };
   codingAgentPackages = import ../../packages {
     inherit inputs;
     pkgs = agentPkgs;
@@ -26,7 +20,6 @@ let
       lib
       codingAgentMcpPackage
       codingAgentPackages
-      codingAgentSources
       ;
     codingAgentPkgs = agentPkgs;
   };
@@ -41,11 +34,9 @@ let
       '';
   files = {
     "opencode/opencode.json" = checkedJson;
-    "opencode/AGENTS.md" = "${inputs.operator}/agents/AGENTS.md";
+    "opencode/AGENTS.md" = "${codingAgentPackages.operator.src}/agents/AGENTS.md";
     "opencode/plugins/operator.ts" =
       "${codingAgentPackages.operator}/share/opencode/plugins/operator.ts";
-    "opencode/agents/super.md" = "${codingAgentSources.operator-agents}/agents/opencode/super.md";
-    "opencode/agents/worker.md" = "${codingAgentSources.operator-agents}/agents/opencode/worker.md";
   }
   // lib.mapAttrs' (name: source: lib.nameValuePair "opencode/skills/${name}" source) opencode.skills;
   configDirectory = agentPkgs.linkFarm "opencode-web-config-directory" (
@@ -108,6 +99,7 @@ in
         nixfmt
         typescript-language-server
         oxfmt
+        bun
         lsof
         codingAgentMcpPackage
         codingAgentPackages.operator

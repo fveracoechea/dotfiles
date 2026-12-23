@@ -136,39 +136,17 @@ The sandboxed flake smoke check uses the shared module's generated Home Manager 
 ### Coding agents
 
 OpenCode comes from the Latest Channel's nixpkgs package, with Home Manager schema validation enabled.
-Operator comes directly from its upstream flake, pinned to release `v3.1.3`.
-Operator owns global agent instructions, its full skill catalog, and its OpenCode server plugin.
-The separate `operator-agents` input pins Operator's shared `super` and `worker` Markdown modes without upgrading the CLI or device state.
-Home Manager links them into `~/.config/opencode/agents/`.
-Select `super` to supervise work, or `worker` with an absolute Operator brief in the initial prompt.
-Both are primary agents and load their matching installed skills before other tool calls.
-The OpenCode module selects Sol high for `super` and Sol medium for `worker`.
-The built-in `plan` agent is disabled.
-Edit prompts and permissions in Operator's `agents/opencode/`, then advance the `operator-agents` revision here.
-Herdr and Hunk remain separately managed.
+Operator comes directly from its upstream flake, pinned to release `v4.0.0`.
+Home Manager installs its skills for OpenCode and Claude Code and wires the Claude Code hooks and Herdr plugin from the same package.
+Operator's OpenCode plugin registers its domain-specific agents, policies, and workflow tools.
+The default OpenCode model is unchanged and the built-in `plan` agent is disabled.
 The coding-agent capability declares `nix-mcp` globally with an absolute Nix executable path.
 It installs official NixOS/nixfmt and oxfmt and explicitly enables their OpenCode V2 formatter commands.
-Nix files use nixfmt; JavaScript and TypeScript files use oxfmt without requiring a project-local formatter dependency.
+Nix files use nixfmt. OpenCode runs project-local oxfmt under Bun when available and otherwise uses the Nix oxfmt.
 The external Neovim pin also selects nixfmt and imports its separately approved Biome, isort, Black and CodeSnap removal.
 
-After you rebuild, follow [Operator's update procedure](https://github.com/fveracoechea/operator/blob/v3.1.3/docs/update.md).
-Finish active Operator assignments before any command can migrate device state.
-Register this checkout only if it is not already registered, then inspect and select the OpenCode host through Operator's config plan/apply commands.
-Do not replace existing device settings or credentials.
-
-```sh
-operator project register --json
-operator config show --json
-operator install --opencode --json
-operator herdr install --json
-operator ready --json
-```
-
-The installer checks Nix-owned links and installs all supported third-party skills globally.
-These include Matt Pocock's productivity and engineering catalogs, `unslop`, and `show-me`.
-Their current upstream commits are outside `flake.lock`, and the installer can replace edits to those skills.
-Start a new agent session after the install so it loads the new instructions and skills.
-From another project, run `opencode mcp list` to check that global `nix-mcp` connects.
+See [Upgrading to Operator 4.0.0](https://github.com/fveracoechea/operator/blob/v4.0.0/docs/upgrading-to-4.md) for old installations.
+For live Operator agents and workflows, follow the [Claude Agent sign-in instructions](https://github.com/fveracoechea/operator/blob/v4.0.0/docs/opencode-setup.md#claude-agent).
 
 ### Voice dictation
 

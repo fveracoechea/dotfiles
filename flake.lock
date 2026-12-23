@@ -274,33 +274,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797180306,
-        "narHash": "sha256-cv1FitcdxJhWRQMblZoL4v7CXoILOpMhg9H41/AHhpw=",
+        "lastModified": 1798048421,
+        "narHash": "sha256-dOnzPCvQuGNp2DrI3f168+GXQuBX8p8Ugi7v42wN5XM=",
         "owner": "fveracoechea",
         "repo": "operator",
-        "rev": "ad562bafa6a59e6fdbeec503a76f7251b2a9e5cc",
+        "rev": "a28696440a3352434b0774147936b5bf783936f3",
         "type": "github"
       },
       "original": {
         "owner": "fveracoechea",
-        "ref": "v3.1.4",
-        "repo": "operator",
-        "type": "github"
-      }
-    },
-    "operator-agents": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797180306,
-        "narHash": "sha256-cv1FitcdxJhWRQMblZoL4v7CXoILOpMhg9H41/AHhpw=",
-        "owner": "fveracoechea",
-        "repo": "operator",
-        "rev": "ad562bafa6a59e6fdbeec503a76f7251b2a9e5cc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "fveracoechea",
-        "ref": "v3.1.4",
+        "ref": "v4.0.0",
         "repo": "operator",
         "type": "github"
       }
@@ -318,7 +301,6 @@
         "nixpkgs-latest": "nixpkgs-latest",
         "nixpkgs-stable": "nixpkgs-stable",
         "operator": "operator",
-        "operator-agents": "operator-agents",
         "spicetify-nix": "spicetify-nix",
         "tmux-powerkit": "tmux-powerkit"
       }

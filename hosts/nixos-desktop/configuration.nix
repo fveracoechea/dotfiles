@@ -8,6 +8,7 @@
   networking = {
     hostName = "nixos";
     interfaces.eno1.wakeOnLan.enable = true;
+    firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
   };
 
   dotfiles = {
@@ -64,6 +65,9 @@
       "uinput"
       "video"
     ];
+    openssh.authorizedKeys.keys = [
+      ''from="100.64.0.1",restrict ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAeTNRwJQivKqC/ywiDKXvdKyZbOO6/MLnW3T4fuMYKA herdr@homelab''
+    ];
   };
 
   # Firmware updates
@@ -77,6 +81,15 @@
 
   # Enable the system-wide SSH agent
   programs.ssh.startAgent = true;
+  services.openssh = {
+    enable = true;
+    openFirewall = false;
+    settings = {
+      PermitRootLogin = "no";
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
 
   # Virtual file system support (e.g., Trash can)
   services.gvfs.enable = true;

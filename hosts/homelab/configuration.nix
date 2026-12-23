@@ -49,6 +49,8 @@
   };
 
   programs.ssh.startAgent = true;
+  programs.ssh.knownHosts.nixos-desktop.publicKey =
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDPJ1RKOCjJXDPQz25xEm6RCz25aTxz0dzMhB6rg2sIW";
   services.openssh = {
     enable = true;
     openFirewall = true;

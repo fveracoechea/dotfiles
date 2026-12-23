@@ -4,7 +4,6 @@
   pkgs,
   codingAgentPkgs ? pkgs,
   codingAgentPackages,
-  codingAgentSources,
   codingAgentMcpPackage,
   ...
 }:
@@ -14,10 +13,15 @@ let
       lib
       codingAgentPkgs
       codingAgentPackages
-      codingAgentSources
       codingAgentMcpPackage
       ;
   };
+  operator = codingAgentPackages.operator;
+  editTools = "Write|Edit|MultiEdit|NotebookEdit";
+  hooks = map (name: {
+    type = "command";
+    command = "${lib.getExe operator} claude-hooks ${name}";
+  });
   upstreamThemes = "${config.programs.opencode.package.src}/packages/cli-rs/crates/ui/src/theme/generated/themes.json";
   transparentCatppuccin =
     pkgs.runCommand "opencode-catppuccin-system.json" { nativeBuildInputs = [ pkgs.jq ]; }
@@ -42,13 +46,10 @@ in
   config = lib.mkIf config.dotfiles.coding-agents.enable {
     xdg.configFile."opencode/themes/catppuccin-system.json".source = transparentCatppuccin;
     xdg.configFile."opencode/plugins/operator.ts".source =
-      "${codingAgentPackages.operator}/share/opencode/plugins/operator.ts";
-    xdg.configFile."opencode/agents/super.md".source =
-      "${codingAgentSources.operator-agents}/agents/opencode/super.md";
-    xdg.configFile."opencode/agents/worker.md".source =
-      "${codingAgentSources.operator-agents}/agents/opencode/worker.md";
+      "${operator}/share/opencode/plugins/operator.ts";
     home.packages = with codingAgentPkgs; [
-      codingAgentPackages.operator
+      operator
+      bun
       python3
       nixd
       nixfmt
@@ -61,7 +62,7 @@ in
 
     programs.opencode = {
       enable = true;
-      context = "${codingAgentSources.operator}/agents/AGENTS.md";
+      context = "${operator.src}/agents/AGENTS.md";
       inherit (opencode) skills;
       settings = opencode.settings // {
         model = lib.mkDefault opencode.settings.model;
@@ -70,6 +71,40 @@ in
       validateFiles = {
         config = true;
         cli = true;
+      };
+    };
+
+    programs.claude-code = {
+      enable = true;
+      package = codingAgentPkgs.claude-code;
+      skills = opencode.operatorSkills;
+      settings.hooks = {
+        PreToolUse = [
+          {
+            matcher = "Bash";
+            hooks = hooks [
+              "block-prettier"
+              "bun-only"
+              "bun-run-test"
+              "no-co-authored-by"
+            ];
+          }
+          {
+            matcher = "Skill|${editTools}";
+            hooks = hooks [ "adr-gate" ];
+          }
+        ];
+        PostToolUse = [
+          {
+            matcher = editTools;
+            hooks = hooks [
+              "format-on-save"
+              "structure"
+              "code-style"
+            ];
+          }
+        ];
+        SessionEnd = [ { hooks = hooks [ "adr-gate" ]; } ];
       };
     };
   };

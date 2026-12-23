@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ ... }: {
   dotfiles = {
     shell.enable = true;
     neovim.enable = true;
@@ -8,15 +8,26 @@
 
   home.username = "fveracoechea";
   home.homeDirectory = "/home/fveracoechea";
-  home.packages = [ pkgs.bun ];
 
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    settings."github.com" = {
-      IdentityFile = "~/.ssh/github_id";
-      IdentitiesOnly = "yes";
-      User = "git";
+    settings = {
+      "github.com" = {
+        IdentityFile = "~/.ssh/github_id";
+        IdentitiesOnly = "yes";
+        User = "git";
+      };
+      nixos-desktop = {
+        HostName = "100.64.0.2";
+        HostKeyAlias = "nixos-desktop";
+        User = "fveracoechea";
+        IdentityFile = "~/.ssh/herdr_nixos_desktop";
+        IdentitiesOnly = "yes";
+        BatchMode = "yes";
+        StrictHostKeyChecking = "yes";
+        UserKnownHostsFile = "none";
+      };
     };
   };
 

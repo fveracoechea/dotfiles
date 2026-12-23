@@ -28,7 +28,6 @@
   home.file.".face.icon".source = ../../assets/face.jpg;
 
   home.packages = with pkgs; [
-    bun
     vesktop
     google-chrome
     kooha

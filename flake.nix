@@ -31,14 +31,8 @@
     tmux-powerkit.url = "github:fabioluciano/tmux-powerkit";
     tmux-powerkit.inputs.nixpkgs.follows = "nixpkgs-latest";
 
-    operator.url = "github:fveracoechea/operator/v3.1.4";
+    operator.url = "github:fveracoechea/operator/v4.0.0";
     operator.inputs.nixpkgs.follows = "nixpkgs-latest";
-
-    # Agent prompts can advance without upgrading the Operator CLI or device state.
-    operator-agents = {
-      url = "github:fveracoechea/operator/v3.1.4";
-      flake = false;
-    };
 
     hex.url = "github:anomalyco/hex/dev";
     hex.inputs.nixpkgs.follows = "nixpkgs-latest";

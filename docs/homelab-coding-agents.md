@@ -4,8 +4,7 @@ Homelab uses the current coding-agent capability in its existing NixOS-integrate
 Its Home uses the same current Home Manager, shared modules, and Latest Channel packages as the desktop.
 Only its System dependencies remain frozen under ADR-0008.
 Unrelated desktop behavior must remain unchanged.
-The recovered content includes main's native supervisor/worker modes and OpenAI compaction policy, with a 25% buffer and 20000 kept tokens.
-Operator and its coupled agent prompts use the stable `v3.1.3` release.
+Operator uses the `v4.0.0` Nix package for its CLI, skills, OpenCode plugin and agents, and Claude Code and Herdr integrations.
 Herdr notification sound is disabled without changing its visual notification policy.
 These ordinary content edits do not resolve the root PR's separate Git ancestry conflict or establish default-branch readiness before landing.
 
@@ -16,12 +15,19 @@ That call returns a Home Manager module; Home Manager supplies its second argume
 The module's `_module.args` supplies named dependencies to the shared coding-agent modules:
 
 - `codingAgentPkgs` selects ordinary tool packages from the Home's package set.
-- `codingAgentSources` supplies locked source trees for integrations, skills, and agent prompts.
 - `codingAgentPackages` supplies repository-defined packages, including Operator.
 - `codingAgentMcpPackage` selects `mcp-nixos` from the Release Channel under the Channel Hold documented in `opencode.nix`.
 
 This module installs nothing by itself; the capability's enabled Home modules consume these dependencies.
 Both hosts supply their Latest Channel Home package set through this composition module.
+
+## Herdr access to the desktop
+
+The enabled `nixos-desktop` Herdr profile on homelab connects to the desktop's `default` session over the tailnet.
+The flake pins the desktop SSH host key on homelab and authorizes the dedicated homelab client key on the desktop.
+The client's private key lives on homelab at `~/.ssh/herdr_nixos_desktop`.
+From homelab, run `ssh nixos-desktop herdr status` and `herdr --machine nixos-desktop pane list` to check the connection.
+The desktop's Herdr server must be running.
 
 ## Shared Home configuration
 
