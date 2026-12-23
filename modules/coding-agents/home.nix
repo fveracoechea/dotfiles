@@ -18,6 +18,21 @@ let
       codingAgentMcpPackage
       ;
   };
+  upstreamThemes = pkgs.fetchurl {
+    url = "https://raw.githubusercontent.com/anomalyco/opencode/v2.6.7/packages/cli-rs/crates/ui/src/theme/generated/themes.json";
+    hash = "sha256-GYvoqS9smC2BCc25Ma3XYZ/jVRFYgqETQ4s9Q1X5Jt0=";
+  };
+  transparentCatppuccin =
+    pkgs.runCommand "opencode-catppuccin-system.json" { nativeBuildInputs = [ pkgs.jq ]; }
+      ''
+        jq -e '
+          .themes[] | select(.name == "catppuccin") | .document
+          | .base.background.base = "transparent"
+          | .dark.background.base = "transparent"
+          | .light.hue.purple["400"] = "#8839ef"
+          | .dark.hue.purple["400"] = "#cba6f7"
+        ' ${upstreamThemes} > "$out"
+      '';
 in
 {
   imports = [
@@ -28,6 +43,7 @@ in
   options.dotfiles.coding-agents.enable = lib.mkEnableOption "Home coding agents with Herdr, OpenCode, Operator, Hunk, and language tooling";
 
   config = lib.mkIf config.dotfiles.coding-agents.enable {
+    xdg.configFile."opencode/themes/catppuccin-system.json".source = transparentCatppuccin;
     xdg.configFile."opencode/plugins/operator.ts".source =
       "${codingAgentPackages.operator}/share/opencode/plugins/operator.ts";
     xdg.configFile."opencode/agents/super.md".source =

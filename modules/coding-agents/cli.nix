@@ -1,6 +1,6 @@
 {
   theme = {
-    name = "system";
+    name = "catppuccin-system";
     mode = "system";
   };
   session = {
