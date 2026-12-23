@@ -31,7 +31,7 @@
     tmux-powerkit.url = "github:fabioluciano/tmux-powerkit";
     tmux-powerkit.inputs.nixpkgs.follows = "nixpkgs-latest";
 
-    operator.url = "github:fveracoechea/operator/v4.0.0";
+    operator.url = "github:fveracoechea/operator/v4.0.2";
     operator.inputs.nixpkgs.follows = "nixpkgs-latest";
 
     hex.url = "github:anomalyco/hex/dev";
