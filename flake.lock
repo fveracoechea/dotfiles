@@ -274,16 +274,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798074297,
-        "narHash": "sha256-Ip8wetk4/ww+sm9Z39v4PPnRos+PgR1Bi9hz29vIDWY=",
+        "lastModified": 1798077753,
+        "narHash": "sha256-bvsg1ka5/i1DHUosyKR5KBrLuqFVn3MzGshS+l2crvI=",
         "owner": "fveracoechea",
         "repo": "operator",
-        "rev": "cf71008f2826a82c7bbaef701c426eae5b304e88",
+        "rev": "f8f0abc33541a353edda74a09a71fc95f829cf23",
         "type": "github"
       },
       "original": {
         "owner": "fveracoechea",
-        "ref": "v6.0.1",
+        "ref": "v6.0.3",
         "repo": "operator",
         "type": "github"
       }
