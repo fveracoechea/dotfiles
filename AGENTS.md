@@ -1,26 +1,9 @@
-This is a Linux dotfiles repository using Nix flakes.
-
-## Guidelines
-
-- Comments: Minimal inline comments, prefer self-documenting code
-- Only do system changes using the nix config flake
-- User-only config test: `nixos-rebuild test --flake .#nixos-desktop`
-- Check flake: `nix flake check`
-- Neovim lua config checks `nix flake check`
-- Commit most changes and push them to main.
-- SSH to the VPS with `ssh vps`.
-- SSH to the homelab with `ssh homelab`.
-
-## Agent skills
-
-### Issue tracker
-
-Issues live in the repo's GitHub Issues (uses `gh` CLI). See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Default canonical labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context repo: `GLOSSARY.md` at root + `docs/adr/` for ADRs. See `docs/agents/domain.md`.
+- Read [Code Style](CODE_STYLE.md) before writing or reviewing code.
+- Make system changes through this repository's Nix flake.
+- Run `nix flake check` for flake changes; it includes the Neovim Lua checks.
+- Leave desktop activation tests to the user: `nixos-rebuild test --flake .#nixos-desktop`.
+- Commit most changes and push them to `main`.
+- Connect to servers with `ssh vps` or `ssh homelab`.
+- Follow the [issue tracker guide](docs/agents/issue-tracker.md) when working with GitHub issues.
+- Use the [triage label mapping](docs/agents/triage-labels.md) when labeling issues.
+- Follow the [domain docs guide](docs/agents/domain.md) when exploring the codebase or changing domain terms or decisions.
