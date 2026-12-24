@@ -42,7 +42,7 @@
     dev-manager-desktop.inputs.nixpkgs.follows = "nixpkgs-latest";
     dev-manager-desktop.inputs.nixpkgs-x86-darwin.follows = "nixpkgs-latest";
 
-    homescreen.url = "git+ssh://git@github.com/fveracoechea/homescreen?ref=main&rev=41dd4befc4f565d8179cadaf2b360351e038f2a5";
+    homescreen.url = "git+ssh://git@github.com/fveracoechea/homescreen?ref=main&rev=8b7f5b35ea140f3c0fe74d54783b31ad7697bf11";
   };
 
   outputs =
