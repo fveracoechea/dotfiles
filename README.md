@@ -136,7 +136,7 @@ The sandboxed flake smoke check uses the shared module's generated Home Manager 
 ### Coding agents
 
 OpenCode comes from the Latest Channel's nixpkgs package, with Home Manager schema validation enabled.
-Operator comes directly from its upstream flake, pinned to release `v4.0.0`.
+Operator comes directly from its upstream flake, pinned to release `v6.0.0`.
 Home Manager installs its OpenCode skills and Herdr plugin from the same package.
 Operator's OpenCode plugin registers its domain-specific agents, policies, and workflow tools.
 The default OpenCode model is `openai/gpt-6.2-sol`; OpenRouter is configured for optional use. The built-in `plan` agent is disabled.
@@ -145,9 +145,9 @@ It installs official NixOS/nixfmt and oxfmt and explicitly enables their OpenCod
 Nix files use nixfmt. OpenCode runs project-local oxfmt under Bun when available and otherwise uses the Nix oxfmt.
 The external Neovim pin also selects nixfmt and imports its separately approved Biome, isort, Black and CodeSnap removal.
 
-See [Upgrading to Operator 4.0.0](https://github.com/fveracoechea/operator/blob/v4.0.0/docs/upgrading-to-4.md) for old installations.
-Starting with Operator 4.0.2, direct Operator agents use OpenCode's default model and existing provider connection. On these hosts that means the OpenAI subscription signed in through OpenCode.
-Earlier Operator releases, including the current pin, default to Claude for direct agents. Model-backed workflows still use their own model selection; reusing the OpenCode sign-in for workflows is tracked in [OpenCode #75721](https://github.com/anomalyco/opencode/issues/75721).
+See [Upgrading to Operator 6](https://github.com/fveracoechea/operator/blob/v6.0.0/docs/upgrading-to-6.md) for changes to skills and PR review.
+Direct Operator agents use OpenCode's default model and existing provider connection. On these hosts that means the OpenAI subscription signed in through OpenCode.
+Model-backed workflows use their own model selection; reusing the OpenCode sign-in for workflows is tracked in [OpenCode #75721](https://github.com/anomalyco/opencode/issues/75721).
 
 ### Voice dictation
 

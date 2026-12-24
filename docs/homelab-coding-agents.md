@@ -4,7 +4,7 @@ Homelab uses the current coding-agent capability in its existing NixOS-integrate
 Its Home uses the same current Home Manager, shared modules, and Latest Channel packages as the desktop.
 Only its System dependencies remain frozen under ADR-0008.
 Unrelated desktop behavior must remain unchanged.
-Operator uses the `v4.0.0` Nix package for its CLI, skills, OpenCode plugin and agents, and Herdr integration.
+Operator uses the release pinned in `flake.nix` for its CLI, skills, OpenCode plugin and agents, and Herdr integration.
 Herdr notification sound is disabled without changing its visual notification policy.
 These ordinary content edits do not resolve the root PR's separate Git ancestry conflict or establish default-branch readiness before landing.
 
