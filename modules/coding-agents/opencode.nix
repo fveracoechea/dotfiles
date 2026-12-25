@@ -100,7 +100,6 @@ in
           ];
           allow_fallbacks = true;
           data_collection = "deny";
-          zdr = true;
         };
       };
     };
