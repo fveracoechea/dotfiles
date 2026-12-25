@@ -44,6 +44,12 @@
           }
         ];
       };
+      user_rules = [
+        "||snu.lge.com^$client=10.0.0.207"
+        "||su-dev.lge.com^$client=10.0.0.207"
+        "||su.lge.com^$client=10.0.0.207"
+        "||su-ssl.lge.com^$client=10.0.0.207"
+      ];
       filters =
         map
           (url: {
