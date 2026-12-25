@@ -96,6 +96,7 @@ in
             "baseten"
             "novita"
             "fireworks"
+            "moonshotai"
           ];
           allow_fallbacks = true;
           data_collection = "deny";
