@@ -5,6 +5,8 @@
   ...
 }:
 {
+  imports = [ ../shared/ssh.nix ];
+
   dotfiles = {
     shell.enable = true;
     neovim.enable = true;
