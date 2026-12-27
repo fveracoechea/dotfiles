@@ -158,17 +158,17 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798245641,
-        "narHash": "sha256-gCHBu9qCnoP5pJ454hbRBsNyZ0zeH/EAYI7/ghS+wzI=",
+        "lastModified": 1798331207,
+        "narHash": "sha256-Uv4PFJpXX5ASx40qWUVh6+/Bzpr2tBdMDotmxmGrJ/8=",
         "ref": "main",
-        "rev": "e6e508dcd8737fc80075537510f5fb64b63fcbb4",
-        "revCount": 442,
+        "rev": "9d2709b6a1066427be7679898298b442820f939d",
+        "revCount": 456,
         "type": "git",
         "url": "ssh://git@github.com/fveracoechea/homescreen"
       },
       "original": {
         "ref": "main",
-        "rev": "e6e508dcd8737fc80075537510f5fb64b63fcbb4",
+        "rev": "9d2709b6a1066427be7679898298b442820f939d",
         "type": "git",
         "url": "ssh://git@github.com/fveracoechea/homescreen"
       }
@@ -274,16 +274,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798077753,
-        "narHash": "sha256-bvsg1ka5/i1DHUosyKR5KBrLuqFVn3MzGshS+l2crvI=",
+        "lastModified": 1798329425,
+        "narHash": "sha256-QgybwL4Ok9XBKXRvtd2LVj607+qhAH0CPa/FPz95F9o=",
         "owner": "fveracoechea",
         "repo": "operator",
-        "rev": "f8f0abc33541a353edda74a09a71fc95f829cf23",
+        "rev": "4ad18ad39111ce4ffeab6ed5a0924a9936e76bcd",
         "type": "github"
       },
       "original": {
         "owner": "fveracoechea",
-        "ref": "v6.0.3",
+        "ref": "v6.0.5",
         "repo": "operator",
         "type": "github"
       }
