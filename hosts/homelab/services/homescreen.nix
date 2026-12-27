@@ -12,7 +12,10 @@ in
 
   services.homescreen = {
     enable = true;
-    cli.enable = true;
+    cli = {
+      enable = true;
+      installGlobal = false;
+    };
 
     tv = {
       host = "lg-c3";
