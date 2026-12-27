@@ -158,6 +158,26 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
+        "lastModified": 1798340645,
+        "narHash": "sha256-UawgXetqbvsBUf7tVZ9DmPhAHKTGDMHFrhYanNZNGxU=",
+        "ref": "spec/152-tv-settings",
+        "rev": "ed2e1c6505ddf35a80095ef36f0b3cdbd242383d",
+        "revCount": 510,
+        "type": "git",
+        "url": "ssh://git@github.com/fveracoechea/homescreen"
+      },
+      "original": {
+        "ref": "spec/152-tv-settings",
+        "rev": "ed2e1c6505ddf35a80095ef36f0b3cdbd242383d",
+        "type": "git",
+        "url": "ssh://git@github.com/fveracoechea/homescreen"
+      }
+    },
+    "homescreen-server": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
         "lastModified": 1798334722,
         "narHash": "sha256-Gef59BnOwz6O3c9zVfoo5ET8hyU1HP/iDzsbAXWsyH4=",
         "ref": "main",
@@ -265,6 +285,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "operator": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -296,6 +332,7 @@
         "hex": "hex",
         "home-manager": "home-manager",
         "homescreen": "homescreen",
+        "homescreen-server": "homescreen-server",
         "musnix": "musnix",
         "neovim": "neovim",
         "nixpkgs-latest": "nixpkgs-latest",

@@ -16,7 +16,7 @@ in
     inputs.dev-manager-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default;
   herdr-gitview = pkgs.callPackage ./herdr-gitview.nix { };
   herdr-nvim = pkgs.callPackage ./herdr-nvim.nix { inherit (herdr-nvim-tui) src version; };
-  homescreen-server = inputs.homescreen.packages.${pkgs.stdenv.hostPlatform.system}.app-server;
+  homescreen-server = inputs.homescreen-server.packages.${pkgs.stdenv.hostPlatform.system}.app-server;
   homescreen-tv = inputs.homescreen.packages.${pkgs.stdenv.hostPlatform.system}.tv-ipk;
   operator = inputs.operator.packages.${pkgs.stdenv.hostPlatform.system}.default;
   railway = pkgs.callPackage ./railway.nix { };
