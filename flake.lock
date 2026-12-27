@@ -158,37 +158,17 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798340645,
-        "narHash": "sha256-UawgXetqbvsBUf7tVZ9DmPhAHKTGDMHFrhYanNZNGxU=",
+        "lastModified": 1798362122,
+        "narHash": "sha256-svxMujIK+8Z0buqM7/RugftUostA5jty04Mj3asX6yc=",
         "ref": "spec/152-tv-settings",
-        "rev": "ed2e1c6505ddf35a80095ef36f0b3cdbd242383d",
-        "revCount": 510,
+        "rev": "b4ccb4e8a58ea0a8b04d7053f6a09b231768bac4",
+        "revCount": 557,
         "type": "git",
         "url": "ssh://git@github.com/fveracoechea/homescreen"
       },
       "original": {
         "ref": "spec/152-tv-settings",
-        "rev": "ed2e1c6505ddf35a80095ef36f0b3cdbd242383d",
-        "type": "git",
-        "url": "ssh://git@github.com/fveracoechea/homescreen"
-      }
-    },
-    "homescreen-server": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_2"
-      },
-      "locked": {
-        "lastModified": 1798358829,
-        "narHash": "sha256-hsL2nKqoRY14+QM/gHH2LCy8XoU4nZ1HqR7E/MV9Ye4=",
-        "ref": "spec/118-lg-c3",
-        "rev": "311d6aa28ad6573a8a22a9c2ef23a82a4a9e1a93",
-        "revCount": 506,
-        "type": "git",
-        "url": "ssh://git@github.com/fveracoechea/homescreen"
-      },
-      "original": {
-        "ref": "spec/118-lg-c3",
-        "rev": "311d6aa28ad6573a8a22a9c2ef23a82a4a9e1a93",
+        "rev": "b4ccb4e8a58ea0a8b04d7053f6a09b231768bac4",
         "type": "git",
         "url": "ssh://git@github.com/fveracoechea/homescreen"
       }
@@ -285,22 +265,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "operator": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -332,7 +296,6 @@
         "hex": "hex",
         "home-manager": "home-manager",
         "homescreen": "homescreen",
-        "homescreen-server": "homescreen-server",
         "musnix": "musnix",
         "neovim": "neovim",
         "nixpkgs-latest": "nixpkgs-latest",
