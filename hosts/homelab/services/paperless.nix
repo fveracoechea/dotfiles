@@ -7,6 +7,7 @@
     settings = {
       PAPERLESS_ADMIN_USER = "fveracoechea";
       PAPERLESS_URL = "https://docs.veracoechea.com";
+      PAPERLESS_ALLOWED_HOSTS = "docs.veracoechea.com,127.0.0.1";
       PAPERLESS_OCR_LANGUAGE = "eng";
       PAPERLESS_CONSUMER_IGNORE_PATTERN = [
         ".DS_STORE/*"
