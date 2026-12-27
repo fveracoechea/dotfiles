@@ -1,4 +1,5 @@
-{ ... }: {
+{ pkgs, ... }:
+{
   imports = [ ../shared/ssh.nix ];
 
   dotfiles = {
@@ -10,6 +11,16 @@
 
   home.username = "fveracoechea";
   home.homeDirectory = "/home/fveracoechea";
+
+  programs.btop.package = pkgs.btop.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [
+      (pkgs.fetchurl {
+        name = "btop-fix-suspended-amd-gpu.patch";
+        url = "https://github.com/aristocratos/btop/commit/ba0cc4af53afcce4963b515b328a2cb5641686c4.patch";
+        hash = "sha256-pK2eCQnCnXK6P5DTikA8rYH56dGdyd9fI3Qa05I1wl4=";
+      })
+    ];
+  });
 
   programs.ssh = {
     enable = true;
