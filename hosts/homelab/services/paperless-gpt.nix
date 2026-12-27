@@ -15,7 +15,7 @@
       OLLAMA_THINK = "false";
       OCR_PROVIDER = "llm";
       VISION_LLM_PROVIDER = "ollama";
-      VISION_LLM_MODEL = "minicpm-v4.5";
+      VISION_LLM_MODEL = "openbmb/minicpm-ocr1.0:q8_0";
       OCR_PROCESS_MODE = "image";
       LLM_LANGUAGE = "English";
       LOG_LEVEL = "info";

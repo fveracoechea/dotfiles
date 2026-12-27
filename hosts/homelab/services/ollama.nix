@@ -7,8 +7,11 @@
     rocmOverrideGfx = "11.0.0";
     loadModels = [
       "qwen3.5:9b"
-      "minicpm-v4.5"
+      "openbmb/minicpm-ocr1.0:q8_0"
     ];
-    environmentVariables.ROCR_VISIBLE_DEVICES = "0";
+    environmentVariables = {
+      OLLAMA_MAX_LOADED_MODELS = "1";
+      ROCR_VISIBLE_DEVICES = "0";
+    };
   };
 }
