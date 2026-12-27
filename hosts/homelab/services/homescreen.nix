@@ -1,10 +1,21 @@
+let
+  tvSsh = import ../../shared/lg-c3.nix;
+in
 {
+  programs.ssh.extraConfig = ''
+    Host lg-c3
+      HostName ${tvSsh.HostName}
+      User ${tvSsh.User}
+      Port ${toString tvSsh.Port}
+      StrictHostKeyChecking yes
+  '';
+
   services.homescreen = {
     enable = true;
     cli.enable = true;
 
     tv = {
-      host = "10.0.0.207";
+      host = "lg-c3";
       profile.privacy.promotions = false;
     };
 
