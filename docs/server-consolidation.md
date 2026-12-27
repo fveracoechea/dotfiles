@@ -239,7 +239,7 @@ AdGuard Home resolves the hostname to `10.0.0.2` for LAN clients.
 The TV must use this LAN DNS resolver and trust the HTTPS certificate.
 No public DNS record or additional firewall port is required.
 
-Before deployment, create the secrets file on **homelab**, not this checkout:
+On a fresh homelab, create the secrets file before the first deployment:
 
 ```sh
 sudo install -d -m 0700 /var/lib/homescreen
@@ -255,7 +255,8 @@ Use the following format, without `export`:
 TMDB_API_ACCESS_TOKEN=your-tmdb-api-read-access-token
 ```
 
-Keep the directory and file owned by root.
+Keep the file owned by root with mode `0600`.
+With TV management enabled, the module sets `/var/lib/homescreen` to `root:homescreen-manager` mode `0710`.
 Systemd reads this file before starting the dynamic service user.
 The packaged server does not load `.env` files itself.
 Optionally add `ZIP_CODE=12345` with your five-digit US ZIP to enable weather.
@@ -266,13 +267,34 @@ The private Homescreen flake uses GitHub SSH authentication and an immutable rev
 It retains its own nixpkgs lock because its build requires an exact Bun version.
 It does not upgrade the preserved server package set.
 
+### Homelab activation and rollback
+
+After approving activation, record `readlink -f /run/current-system` on homelab.
+From the reviewed dotfiles checkout on homelab, run `sudo nixos-rebuild switch --flake .#homelab`.
+Check `homescreen.service` and Caddy, then request
+`https://homescreen.veracoechea.com/wallpapers/84eae58f2896cce9.webp` from the LAN.
+Confirm HTTP 200 on the LAN, HTTP 403 from a reachable address outside the allowed subnet,
+and that AdGuard still provides the LAN rewrite and TV update rules.
+If the activation needs to be reverted immediately, run `sudo nixos-rebuild switch --rollback`
+and confirm the running generation matches the path recorded before activation.
+
+Activation stages `/etc/homescreen/tv-profile.json`; it does not contact the TV.
+For a separately approved management session, provision the manager's SSH configuration,
+private key, and independently verified `known_hosts` in `/var/lib/homescreen/operator/.ssh`.
+Use mode `0700` for `.ssh` and `0600` for the private key, and give `homescreen-manager` ownership.
+Run the preview with `sudo -u homescreen-manager -H -- /run/current-system/sw/bin/homescreen plan`.
+Keep `/var/lib/homescreen` when rolling back: the previous service may restore root-only
+traversal, and the recovery, backups, and snapshots are needed when management is re-enabled.
+
+### TV package
+
 Build the TV app locally from this dotfiles checkout:
 
 ```sh
 just homescreen-tv
 ```
 
-The IPK is `result-homescreen-tv/com.homescreen.launcher_0.2.0_all.ipk`.
+The IPK is under `result-homescreen-tv/`.
 It uses `https://homescreen.veracoechea.com` and contains no server secrets.
 Install it through Dev Manager after approving TV access.
 This recipe builds only the app; it does not install it or activate homelab services.

@@ -42,8 +42,7 @@
     dev-manager-desktop.inputs.nixpkgs.follows = "nixpkgs-latest";
     dev-manager-desktop.inputs.nixpkgs-x86-darwin.follows = "nixpkgs-latest";
 
-    homescreen.url = "git+ssh://git@github.com/fveracoechea/homescreen?ref=spec/152-tv-settings&rev=ed2e1c6505ddf35a80095ef36f0b3cdbd242383d";
-    homescreen-server.url = "git+ssh://git@github.com/fveracoechea/homescreen?ref=main&rev=b400dc4973923e1a47f670a1ce8e0c0a324bc532";
+    homescreen.url = "git+ssh://git@github.com/fveracoechea/homescreen?ref=main&rev=0cdbb22753cf7d791352af563510191df7af1dae";
   };
 
   outputs =
@@ -170,6 +169,7 @@
           inherit specialArgs;
           modules = [
             nixosModules.default
+            inputs.homescreen.nixosModules.default
             ./hosts/homelab/configuration.nix
             home-manager.nixosModules.home-manager
             {
