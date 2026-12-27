@@ -158,11 +158,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798384294,
-        "narHash": "sha256-4HIrvh33hKUP9eKYoZ+TuIDvG24YDaY4EYayBoQqsOw=",
+        "lastModified": 1798387357,
+        "narHash": "sha256-JNcQRsYfT+0jWktSXAJuH43QACJIPu7Tu4NehYOCZGU=",
         "owner": "fveracoechea",
         "repo": "homescreen",
-        "rev": "16766bb53ceb84782b49ad4bd6f00f1cc3f1f296",
+        "rev": "e9faef23603377111d1bc4282f6ec41051571d96",
         "type": "github"
       },
       "original": {
