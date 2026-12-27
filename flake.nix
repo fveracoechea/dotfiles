@@ -15,7 +15,7 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs-latest";
 
-    neovim.url = "github:fveracoechea/neovim/f14866065adcfa8983d8e0ca33a795521497264b";
+    neovim.url = "github:fveracoechea/neovim";
     neovim.inputs.nixpkgs.follows = "nixpkgs-latest";
     neovim.inputs.home-manager.follows = "home-manager";
 
@@ -31,7 +31,7 @@
     tmux-powerkit.url = "github:fabioluciano/tmux-powerkit";
     tmux-powerkit.inputs.nixpkgs.follows = "nixpkgs-latest";
 
-    operator.url = "github:fveracoechea/operator/v6.0.5";
+    operator.url = "github:fveracoechea/operator";
     operator.inputs.nixpkgs.follows = "nixpkgs-latest";
 
     hex.url = "github:anomalyco/hex/dev";
@@ -42,7 +42,7 @@
     dev-manager-desktop.inputs.nixpkgs.follows = "nixpkgs-latest";
     dev-manager-desktop.inputs.nixpkgs-x86-darwin.follows = "nixpkgs-latest";
 
-    homescreen.url = "git+ssh://git@github.com/fveracoechea/homescreen?ref=main&rev=0cdbb22753cf7d791352af563510191df7af1dae";
+    homescreen.url = "github:fveracoechea/homescreen";
   };
 
   outputs =

@@ -263,7 +263,7 @@ Optionally add `ZIP_CODE=12345` with your five-digit US ZIP to enable weather.
 Without `ZIP_CODE`, the app omits weather.
 After editing an existing file, run `sudo systemctl restart homescreen`.
 
-The private Homescreen flake uses GitHub SSH authentication and an immutable revision.
+The Homescreen flake uses GitHub, with its exact revision recorded in `flake.lock`.
 It retains its own nixpkgs lock because its build requires an exact Bun version.
 It does not upgrade the preserved server package set.
 
@@ -291,10 +291,10 @@ traversal, and the recovery, backups, and snapshots are needed when management i
 Build the TV app locally from this dotfiles checkout:
 
 ```sh
-just homescreen-tv
+nix build .#dotfilesPkgs.x86_64-linux.homescreen-tv --out-link result-homescreen-tv
 ```
 
 The IPK is under `result-homescreen-tv/`.
 It uses `https://homescreen.veracoechea.com` and contains no server secrets.
 Install it through Dev Manager after approving TV access.
-This recipe builds only the app; it does not install it or activate homelab services.
+This command builds only the app; it does not install it or activate homelab services.
