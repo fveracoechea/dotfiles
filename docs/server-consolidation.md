@@ -144,7 +144,8 @@ just deploy-homelab
 ```
 
 Each deployment recipe runs `just evaluate` before `nixos-rebuild switch`, without a confirmation prompt.
-It does not check for downgrades, verify backups, or replace owner-run compatibility, restore, and smoke tests.
+The recipes do not check for downgrades, verify backups, or replace owner-run compatibility, restore, and smoke tests.
+Run `just deploy-homelab` on the desktop so it builds there, then copies the result to Homelab and activates it over SSH.
 Do not run these commands against the beta candidate.
 Before the desktop SSH configuration is activated, use `just deploy-vps hostinger` with the legacy SSH alias.
 Renaming the selector does not itself install the new SSH alias or change the running server's hostname.
@@ -270,7 +271,7 @@ It does not upgrade the preserved server package set.
 ### Homelab activation and rollback
 
 After approving activation, record `readlink -f /run/current-system` on homelab.
-From the reviewed dotfiles checkout on homelab, run `sudo nixos-rebuild switch --flake .#homelab`.
+From the reviewed dotfiles checkout on the desktop, run `just deploy-homelab`.
 Check `homescreen.service` and Caddy, then request
 `https://homescreen.veracoechea.com/wallpapers/84eae58f2896cce9.webp` from the LAN.
 Confirm HTTP 200 on the LAN, HTTP 403 from a reachable address outside the allowed subnet,

@@ -41,7 +41,7 @@ deploy-desktop: evaluate
 
 # Activate homelab services after backup and recovery validation.
 deploy-homelab target="homelab": evaluate
-    nixos-rebuild switch --flake .#homelab --build-host "$1" --target-host "$1" --sudo
+    nixos-rebuild switch --flake .#homelab --target-host "$1" --sudo
 
 # Activate VPS services. Use target hostinger until the vps SSH alias is installed.
 deploy-vps target="vps": evaluate
