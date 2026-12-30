@@ -12,9 +12,10 @@
     ./btop.nix
     ./yazi.nix
     ./git.nix
+    ./glow.nix
   ];
 
-  options.dotfiles.shell.enable = lib.mkEnableOption "shell grouping (zsh, tmux, bat, btop, yazi, git, lazydocker)";
+  options.dotfiles.shell.enable = lib.mkEnableOption "shell grouping (zsh, tmux, bat, btop, yazi, git, glow, lazydocker)";
 
   config = lib.mkIf config.dotfiles.shell.enable {
     home.packages = with pkgs; [
@@ -37,5 +38,6 @@
     dotfiles.btop.enable = lib.mkDefault true;
     dotfiles.yazi.enable = lib.mkDefault true;
     dotfiles.git.enable = lib.mkDefault true;
+    dotfiles.glow.enable = lib.mkDefault true;
   };
 }
