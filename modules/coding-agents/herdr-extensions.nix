@@ -8,7 +8,6 @@
 let
   neovim = config.programs.neovim.finalPackage;
   nvim = codingAgentPackages.herdr-nvim-tui.override { inherit neovim; };
-  gitview = codingAgentPackages.herdr-gitview.override { inherit neovim; };
   operator = codingAgentPackages.operator;
   herdr = lib.getExe config.programs.herdr.package;
   register = codingAgentPkgs.writeShellApplication {
@@ -34,7 +33,12 @@ let
         ${herdr} plugin link "$root" "$enabled" >/dev/null
       }
       register chmarax.herdr-nvim ${nvim} ${nvim.pluginPath} ${nvim.pname}
-      register chmarax.gitview ${gitview} ${gitview.pluginPath} ${gitview.pname}
+      gitview_root="$(${herdr} plugin list --plugin chmarax.gitview --json | jq -r '.result.plugins[0].plugin_root // ""')"
+      case "$gitview_root" in
+        ${builtins.storeDir}/*-herdr-gitview-*/share/herdr/plugins/chmarax.gitview)
+          ${herdr} plugin uninstall chmarax.gitview >/dev/null
+          ;;
+      esac
       register operator ${operator} ${operator.release}/src/modules/herdr-plugin ${operator.pname} \
         "''${XDG_STATE_HOME:-$HOME/.local/state}/operator/herdr-plugin"
     '';
@@ -49,10 +53,7 @@ in
         && codingAgentPkgs.stdenv.hostPlatform.system == "x86_64-linux"
       )
       {
-        home.packages = [
-          nvim
-          gitview
-        ];
+        home.packages = [ nvim ];
         home.activation.herdrExtensions = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
           run ${lib.getExe register}
         '';
@@ -68,18 +69,6 @@ in
             type = "plugin_action";
             command = "chmarax.herdr-nvim.pick-file";
             description = "Find a file in Neovim";
-          }
-          {
-            key = "prefix+m";
-            type = "plugin_action";
-            command = "chmarax.gitview.toggle";
-            description = "Git view sidebar";
-          }
-          {
-            key = "prefix+t";
-            type = "plugin_action";
-            command = "chmarax.gitview.toggle-tab";
-            description = "Git view tab";
           }
         ];
       };

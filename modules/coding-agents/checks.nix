@@ -9,9 +9,9 @@ let
   sharedService = serverHome.systemd.user.services.opencode;
   browse = serverHome.programs.opencode.settings.mcp.servers.browse;
   desktopBrowse = home.programs.opencode.settings.mcp.servers.browse;
-  hunk = pkgs.lib.findFirst (
-    package: pkgs.lib.getName package == "hunk"
-  ) (throw "Hunk is missing from the desktop Home packages") home.home.packages;
+  diffbandit = pkgs.lib.findFirst (
+    package: pkgs.lib.getName package == "diffbandit"
+  ) (throw "DiffBandit is missing from the desktop Home packages") home.home.packages;
   manualNvimExtension = pkgs.writeTextDir "share/herdr/plugins/chmarax.herdr-nvim/herdr-plugin.toml" ''
     id = "chmarax.herdr-nvim"
     name = "Previous Neovim extension"
@@ -21,6 +21,16 @@ let
   '';
   previousNvimExtension = pkgs.runCommand "herdr-nvim-tui-0.1.0" { } ''
     cp -r ${manualNvimExtension} "$out"
+  '';
+  previousGitView = pkgs.writeTextDir "share/herdr/plugins/chmarax.gitview/herdr-plugin.toml" ''
+    id = "chmarax.gitview"
+    name = "Previous GitView extension"
+    version = "0.6.0"
+    min_herdr_version = "0.7.5"
+    platforms = ["linux"]
+  '';
+  managedGitView = pkgs.runCommand "herdr-gitview-0.6.0" { } ''
+    cp -r ${previousGitView} "$out"
   '';
 in
 assert !homelab.dotfiles.coding-agents.web.enable;
@@ -56,7 +66,6 @@ assert builtins.elem "homelab" desktopBrowse.command;
     pkgs.runCommand "herdr-extensions"
       {
         nativeBuildInputs = [
-          pkgs.git
           pkgs.jq
         ];
       }
@@ -68,25 +77,19 @@ assert builtins.elem "homelab" desktopBrowse.command;
         herdr=${pkgs.lib.getExe home.programs.herdr.package}
         run() { "$@"; }
 
+        "$herdr" plugin link ${managedGitView}/share/herdr/plugins/chmarax.gitview >/dev/null
         ${home.home.activation.herdrExtensions.data}
+        "$herdr" plugin list --plugin chmarax.gitview --json \
+          | jq -e '.result.plugins == []'
         nvimRoot=$("$herdr" plugin list --plugin chmarax.herdr-nvim --json | jq -er '
           .result.plugins[0] | select(.enabled and .version == "1.3.1")
           | select([.actions[].id] | index("toggle") and index("pick-file")) | .plugin_root
-        ')
-        gitRoot=$("$herdr" plugin list --plugin chmarax.gitview --json | jq -er '
-          .result.plugins[0] | select(.enabled and .version == "0.6.0")
-          | select([.actions[].id] | index("toggle") and index("toggle-tab")) | .plugin_root
         ')
         test -f "$nvimRoot/lua/herdr-nvim/init.lua"
         status=0
         "$nvimRoot/bin/herdr-nvim" 2> nvim-usage || status=$?
         test "$status" -eq 2
         grep -q 'usage: herdr-nvim' nvim-usage
-        git init -q repo
-        touch repo/new-file
-        HERDR_PLUGIN_ROOT="$gitRoot" "$gitRoot/herdr/run.sh" json status --repo "$PWD/repo" \
-          | jq -e 'any(.sections[].files[]; .path == "new-file")'
-
         "$herdr" plugin link ${previousNvimExtension}/share/herdr/plugins/chmarax.herdr-nvim --disabled >/dev/null
         ${serverHome.home.activation.herdrExtensions.data}
         "$herdr" plugin list --plugin chmarax.herdr-nvim --json \
@@ -99,22 +102,23 @@ assert builtins.elem "homelab" desktopBrowse.command;
         touch "$out"
       '';
 
-  hunk-skills = pkgs.runCommand "hunk-skills" { } ''
-    bundled_skill=$(${hunk}/bin/hunk skill path)
-    cmp ${home.xdg.configFile."opencode/skills/hunk-review".source}/SKILL.md "$bundled_skill"
-    cmp ${serverHome.xdg.configFile."opencode/skills/hunk-review".source}/SKILL.md "$bundled_skill"
-    touch $out
+  diffbandit-pager = pkgs.runCommand "diffbandit-pager" { } ''
+    export XDG_CACHE_HOME="$TMPDIR/cache"
+    export DIFFBANDIT_CONFIG=${home.xdg.configFile."diffbandit/config.toml".source}
+    mkdir -p "$XDG_CACHE_HOME/nvim/diffbandit"
+    printf '%s\n' '{"syntax":{"str":[32,64,96]}}' \
+      > "$XDG_CACHE_HOME/nvim/diffbandit/pager-theme-dark.json"
+    ${diffbandit}/bin/diffbandit pager --cells --color=always --width=100 > rendered <<'PATCH'
+    diff --git a/example.ts b/example.ts
+    --- a/example.ts
+    +++ b/example.ts
+    @@ -1 +1 @@
+    -const greeting = "hello"
+    +const greeting = "world"
+    PATCH
+    grep -qF $'\e[0;38;2;32;64;96;' rendered
+    touch "$out"
   '';
-
-  hunk-highlighting =
-    pkgs.runCommand "hunk-highlighting"
-      {
-        nativeBuildInputs = [ pkgs.python3 ];
-      }
-      ''
-        python ${./hunk-highlighting.py} ${hunk}/bin/hunk ${home.xdg.configFile."hunk/config.toml".source}
-        touch $out
-      '';
 
   coding-agents-evaluation = pkgs.writeText "coding-agents-evaluation.json" (
     builtins.toJSON {

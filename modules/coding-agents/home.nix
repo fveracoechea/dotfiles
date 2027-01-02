@@ -33,10 +33,10 @@ in
 {
   imports = [
     ./herdr.nix
-    ./hunk.nix
+    ./diffbandit.nix
   ];
 
-  options.dotfiles.coding-agents.enable = lib.mkEnableOption "Home coding agents with Herdr, OpenCode, Operator, Hunk, and language tooling";
+  options.dotfiles.coding-agents.enable = lib.mkEnableOption "Home coding agents with Herdr, OpenCode, Operator, DiffBandit, and language tooling";
 
   config = lib.mkIf config.dotfiles.coding-agents.enable {
     xdg.configFile."opencode/themes/catppuccin-system.json".source = transparentCatppuccin;

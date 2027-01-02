@@ -41,11 +41,10 @@ This also updates its enabled shell tools, Neovim, and fonts to the shared modul
 Home Zsh and tmux still use the preserved System's Zsh package so they match the registered login shell.
 Home Manager's release check is disabled for the intentional Home/System channel split, as on desktop.
 
-The current Git module no longer installs Hunk or GitHub CLI.
-The coding-agent capability owns those packages and their Hunk configuration, including Git/lazygit pager integration.
-Hunk comes from the Latest Channel's `hunk` package.
-Its bundled `share/skills/hunk/hunk-review` directory supplies OpenCode's review skill.
-Separate checks verify the skill path and syntax highlighting in file and patch reviews.
+The coding-agent capability installs DiffBandit and GitHub CLI, configures the Git pager and Lazygit renderer, and supplies DiffBandit's native library to Neovim.
+In Neovim, use `<leader>gd` for working-tree changes or `:DiffBandit` for the full menu.
+Neovim exports its Catppuccin or Nord palette on startup and whenever the colorscheme changes.
+The standalone TUI and pagers use that cached palette, falling back to DiffBandit's default dark palette before the first Neovim launch.
 Herdr also comes from the Latest Channel.
 Its package supplies the Herdr skill and OpenCode TUI integration under `share/skills/herdr/herdr` and `share/herdr/integrations/opencode`.
 The capability check evaluates both hosts' OpenCode package, settings, CLI preferences, validation options, and Herdr settings, plus homelab's shared service and proxy.
@@ -53,18 +52,17 @@ It does not execute the applications.
 
 ### Herdr TUI shortcuts
 
-Home Manager registers the pinned `herdr-nvim` and `herdr-gitview` TUI extensions when Neovim is enabled.
+Home Manager registers the pinned `herdr-nvim` TUI extension when Neovim is enabled and unlinks the previous Home Manager GitView registration.
 It leaves existing manual registrations alone.
-The extensions use Home Manager's Neovim, including its shared configuration.
+The extension uses Home Manager's Neovim, including its shared configuration.
 The Neovim annotation plugin is already in the shared plugin lock.
-The `herdr-extensions` flake check exercises both binaries and registration in an isolated plugin registry.
+The `herdr-extensions` flake check exercises registration and migration in an isolated plugin registry.
 
-| Shortcut           | Action                           |
-| ------------------ | -------------------------------- |
-| `Ctrl+b`, then `i` | Toggle the Neovim sidebar        |
-| `Ctrl+b`, then `f` | Pick a file to open in Neovim    |
-| `Ctrl+b`, then `m` | Toggle the Git view sidebar      |
-| `Ctrl+b`, then `t` | Open or jump to the Git view tab |
+| Shortcut           | Action                        |
+| ------------------ | ----------------------------- |
+| `Ctrl+b`, then `i` | Toggle the Neovim sidebar     |
+| `Ctrl+b`, then `f` | Pick a file to open in Neovim |
+| `Ctrl+b`, then `t` | Open DiffBandit in a new tab  |
 
 Use `herdr server reload-config` after Home Manager activation if you have a Herdr session open.
 

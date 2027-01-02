@@ -315,8 +315,8 @@ It saves the active System path before `test`; `nixos-rebuild test --rollback` d
 Reusable implementations migrate by capability, following ADR-0001 and ADR-0005.
 The registries remain explicit and static.
 Coding agents use `modules/coding-agents/home.nix` through `homeManagerModules.default` and `dotfiles.coding-agents.enable`.
-That switch owns Herdr, OpenCode, Operator, Hunk, language tooling, and the held Nix MCP package and declaration.
-It does not enable Git or lazygit; Hunk configures their pagers only when they are enabled.
+That switch owns Herdr, OpenCode, Operator, DiffBandit, language tooling, and the held Nix MCP package and declaration.
+DiffBandit configures Git and Lazygit only when they are enabled.
 Herdr and Operator package definitions live in the global `packages/default.nix` registry.
 Each capability keeps basic Nix configuration evaluation in one `checks.nix`.
 These checks do not run VM, formatter, mutation, or whole-Host preservation tests.

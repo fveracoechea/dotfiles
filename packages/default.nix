@@ -12,9 +12,9 @@ in
   inherit herdr-nvim-tui;
   browse = pkgs.callPackage ./browse.nix { };
   bun = pkgs.callPackage ./bun.nix { };
+  diffbandit = pkgs.callPackage ./diffbandit.nix { };
   dev-manager-desktop =
     inputs.dev-manager-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  herdr-gitview = pkgs.callPackage ./herdr-gitview.nix { };
   herdr-nvim = pkgs.callPackage ./herdr-nvim.nix { inherit (herdr-nvim-tui) src version; };
   homescreen-server = inputs.homescreen.packages.${pkgs.stdenv.hostPlatform.system}.app-server;
   homescreen-tv = inputs.homescreen.packages.${pkgs.stdenv.hostPlatform.system}.tv-ipk;
