@@ -15,19 +15,21 @@ let
       codingAgentPkgs.socat
     ];
     text = ''
-      jq -nc --arg workspace "$HERDR_ACTIVE_WORKSPACE_ID" --arg cwd "$PWD" --arg exe ${exe} '
-        {
-          id: "open-diffbandit",
-          method: "layout.apply",
-          params: {
-            workspace_id: $workspace,
-            tab_label: "DiffBandit",
-            focus: true,
-            root: {type: "pane", cwd: $cwd, command: [$exe]}
-          }
-        }' |
-        socat - "UNIX-CONNECT:$HERDR_SOCKET_PATH" |
-        jq -e '.result'
+      tab_id="$(
+        jq -nc --arg workspace "$HERDR_ACTIVE_WORKSPACE_ID" --arg cwd "$PWD" --arg exe ${exe} '
+          {
+            id: "open-diffbandit",
+            method: "layout.apply",
+            params: {
+              workspace_id: $workspace,
+              tab_label: "DiffBandit",
+              root: {type: "pane", cwd: $cwd, command: [$exe]}
+            }
+          }' |
+          socat - "UNIX-CONNECT:$HERDR_SOCKET_PATH" |
+          jq -er '.result.layout.tab_id'
+      )"
+      "$HERDR_BIN_PATH" tab focus "$tab_id" >/dev/null
     '';
   };
 in
