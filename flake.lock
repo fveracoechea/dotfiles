@@ -201,11 +201,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798850724,
-        "narHash": "sha256-7cz224dqsxU/8DAGk40dJCT/N5m8eYmD7UrG1OOkTYA=",
+        "lastModified": 1798853823,
+        "narHash": "sha256-3djrFS/kUFPvpTsQv5muDbkCkqJUKrll0cCXlevEm70=",
         "owner": "fveracoechea",
         "repo": "neovim",
-        "rev": "47362bdd755d0f16f54d072fd189d807b736d480",
+        "rev": "7bc6ff2768196aaa41d84724794dedd16c7732cf",
         "type": "github"
       },
       "original": {
