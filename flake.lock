@@ -271,11 +271,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798664999,
-        "narHash": "sha256-3I56Q393FlIlSiro6tDWDh6hjmsimu4u6/DSl5DAhUk=",
+        "lastModified": 1798839089,
+        "narHash": "sha256-L0BTej4PWzJhz04vyh7vEp4hOb2vLsPGGerSzBz0ikY=",
         "owner": "fveracoechea",
         "repo": "operator",
-        "rev": "920043af79dc65e9cd9c312fe02e419b08a7e0c0",
+        "rev": "92d7c74126f20ef65075f04d51f754b3a89a0366",
         "type": "github"
       },
       "original": {
